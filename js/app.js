@@ -327,12 +327,23 @@
       });
       footer.appendChild(stack);
 
-      if (p.github) {
-        var link = el("a", "project-link", "GitHub ↗");
-        link.href = p.github;
-        link.target = "_blank";
-        link.rel = "noopener";
-        footer.appendChild(link);
+      if (p.demoUrl || p.github) {
+        var links = el("div", "project-links");
+        if (p.demoUrl) {
+          var demoLink = el("a", "btn btn-sm btn-primary", p.demoLabel || "Открыть демо ↗");
+          demoLink.href = p.demoUrl;
+          demoLink.target = "_blank";
+          demoLink.rel = "noopener";
+          links.appendChild(demoLink);
+        }
+        if (p.github) {
+          var link = el("a", "project-link", "GitHub ↗");
+          link.href = p.github;
+          link.target = "_blank";
+          link.rel = "noopener";
+          links.appendChild(link);
+        }
+        footer.appendChild(links);
       }
       card.appendChild(footer);
       grid.appendChild(card);

@@ -206,6 +206,30 @@ window.PORTFOLIO_DATA = {
           caption: "Главный экран файлового облака «Схрон»"
         }
       ]
+    },
+    {
+      id: "zapret-ui",
+      title: "Zapret UI — нативное Windows-приложение на Rust",
+      tag: "Desktop GUI · Rust",
+      summary: "Нативный Windows-клиент на Rust (egui / eframe + DirectX 12) без Microsoft Edge и WebView2: кастомный тёмный интерфейс с 4 вкладками, автоподбор из 24 сетевых профилей с замером пинга, умный системный трей, диагностика системы в 1 клик, проверка целостности SHA-256, автообновление с криптоподписью Ed25519 и NSIS-установщик.",
+      stack: ["Rust", "egui / DirectX 12", "Win32 API", "Ed25519"],
+      demoUrl: "demos/zapret-ui/index.html",
+      demoLabel: "Покликать меню ↗",
+      github: "https://github.com/cani2223322-ux/zapret-ui",
+      images: [
+        {
+          src: "assets/previews/proj-zapret-home.webp",
+          caption: "Zapret UI — главный экран с кнопкой питания и автоподбором"
+        },
+        {
+          src: "assets/previews/proj-zapret-filters.webp",
+          caption: "Zapret UI — вкладка фильтров и режимов UDP"
+        },
+        {
+          src: "assets/previews/proj-zapret-tools.webp",
+          caption: "Zapret UI — автозапуск, диагностика и лог движка"
+        }
+      ]
     }
   ],
 
