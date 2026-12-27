@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Превью демо-сайта — Портфолио</title>
+  <meta name="description" content="Интерактивный просмотрщик демо-сайтов на ПК, планшете и телефоне.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="demos/fonts/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="preview-body">
+  <header class="preview-bar">
+    <div class="preview-left">
+      <a class="preview-back" href="index.html#demos">← Портфолио</a>
+      <label class="preview-select-wrap" aria-label="Выбор демо-сайта">
+        <select id="siteSelect"></select>
+      </label>
+    </div>
+
+    <div class="preview-modes" id="viewportModes" role="group" aria-label="Размер экрана">
+      <button class="mode-btn active" type="button" data-mode="desktop" title="Полная ширина">ПК</button>
+      <button class="mode-btn" type="button" data-mode="tablet" title="768 px">Планшет</button>
+      <button class="mode-btn" type="button" data-mode="mobile" title="390 px">Телефон</button>
+    </div>
+
+    <div class="preview-right">
+      <a class="btn btn-sm btn-ghost-light" id="openFullBtn" href="#" target="_blank" rel="noopener">Чистый вид ↗</a>
+      <a class="btn btn-sm btn-accent" id="wantSiteBtn" href="index.html#contact">Хочу такой</a>
+    </div>
+  </header>
+
+  <main class="preview-stage" id="previewStage" data-mode="desktop">
+    <div class="device-frame" id="deviceFrame">
+      <div class="device-notch" aria-hidden="true"></div>
+      <iframe id="previewFrame" title="Превью демо-сайта" src="about:blank" loading="eager"></iframe>
+    </div>
+  </main>
+
+  <script src="js/contacts.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/preview.js"></script>
+</body>
+</html>

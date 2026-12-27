@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зерно и пар — кофейня-пекарня</title>
+<meta name="description" content="Кофейня-пекарня «Зерно и пар»: своя обжарка, выпечка каждое утро, завтраки весь день. Открыты с 7 утра.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --milk:#fbf7f0;
+  --cream:#f4ebdd;
+  --cream-2:#ecdfcb;
+  --coffee:#2a1911;
+  --coffee-2:#43291d;
+  --coffee-3:#5d3d2c;
+  --terra:#c0603b;
+  --terra-d:#a14d2d;
+  --terra-l:#e9b9a2;
+  --kraft:#c8a47a;
+  --kraft-d:#a8835a;
+  --sage:#b8c2a8;
+  --text:#2a1911;
+  --muted:#7b6555;
+  --line:rgba(42,25,17,.16);
+  --line-l:rgba(251,247,240,.22);
+  --white:#fff;
+  --shadow:0 30px 60px -30px rgba(42,25,17,.45);
+  --shadow-s:0 14px 30px -18px rgba(42,25,17,.35);
+  --r:22px;
+  --serif:"Playfair Display", Georgia, serif;
+  --sans:"Inter", system-ui, sans-serif;
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--milk);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 32px}
+section{position:relative;overflow:hidden}
+.about .wrap>*,.menu-grid>*,.bf-grid>*,.ct-grid>*,.booking .wrap>*,.beans-head>*,.rev-head>*,.hero .wrap>*{min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--terra)}
+.eyebrow::before{content:"";width:42px;height:1px;background:currentColor}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5vw,64px);line-height:1.04;letter-spacing:-.01em}
+.h2 em{font-style:italic;color:var(--terra)}
+.lead{font-size:18px;color:var(--muted);max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.02em;border:1px solid transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.btn svg{width:18px;height:18px;transition:transform .3s}
+.btn:hover svg{transform:translateX(4px)}
+.btn-terra{background:var(--terra);color:var(--white)}
+.btn-terra:hover{background:var(--terra-d)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:var(--white);backdrop-filter:blur(6px);background:rgba(255,255,255,.06)}
+.btn-ghost:hover{background:var(--white);color:var(--coffee)}
+.btn-dark{background:var(--coffee);color:var(--milk)}
+.btn-dark:hover{background:var(--terra)}
+
+/* ---------- header ---------- */
+.header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,color .35s;color:var(--milk)}
+.header.solid{background:rgba(251,247,240,.94);backdrop-filter:blur(10px);color:var(--coffee);box-shadow:0 1px 0 var(--line)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px;max-width:1360px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:25px;font-weight:500;white-space:nowrap}
+.logo em{font-style:italic;color:var(--terra-l)}
+.header.solid .logo em{color:var(--terra)}
+.logo svg{width:40px;height:40px;flex:none}
+.nav{display:flex;gap:34px;font-size:15px;font-weight:500}
+.nav a{position:relative;padding:6px 0;opacity:.9}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:currentColor;transition:right .3s}
+.nav a:hover::after{right:0}
+.head-right{display:flex;align-items:center;gap:22px}
+.head-phone{font-weight:600;font-size:15px;white-space:nowrap}
+.head-right .btn{height:46px;padding:0 22px;font-size:14px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:none;cursor:pointer;align-items:center;justify-content:center}
+.burger span{display:block;width:18px;height:1.5px;background:currentColor;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:currentColor;transition:transform .3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.menu-open .burger span{background:transparent}
+.menu-open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.menu-open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{height:min(100vh,960px);min-height:720px;color:var(--milk);display:flex;align-items:flex-end;background:var(--coffee)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%;animation:slowzoom 18s ease-out forwards}
+@keyframes slowzoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,15,9,.88) 0%,rgba(27,15,9,.62) 45%,rgba(27,15,9,.25) 100%),linear-gradient(0deg,rgba(27,15,9,.75),transparent 45%)}
+.hero .wrap{position:relative;z-index:2;max-width:1360px;padding-bottom:84px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.hero-tag{display:inline-flex;align-items:center;gap:12px;padding:9px 18px 9px 10px;border:1px solid var(--line-l);border-radius:999px;font-size:14px;margin-bottom:34px;background:rgba(255,255,255,.05);backdrop-filter:blur(6px)}
+.hero-tag b{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border-radius:999px;background:var(--terra);font-size:12px;font-weight:600;letter-spacing:.06em}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(64px,10.5vw,150px);line-height:.92;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--terra-l);font-weight:400}
+.hero-slogan{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,30px);margin:26px 0 40px;opacity:.95;display:flex;align-items:center;gap:18px}
+.hero-slogan::before{content:"";width:56px;height:1px;background:var(--terra-l)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hours{width:330px;border:1px solid var(--line-l);border-radius:var(--r);padding:28px;background:rgba(27,15,9,.42);backdrop-filter:blur(14px)}
+.hours-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.hours-top span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.open-dot{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#cfe2b8}
+.open-dot i{width:8px;height:8px;border-radius:50%;background:#a7cf7c;box-shadow:0 0 0 0 rgba(167,207,124,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(167,207,124,0)}100%{box-shadow:0 0 0 0 rgba(167,207,124,0)}}
+.hours-row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line-l);font-size:15px}
+.hours-row b{font-family:var(--serif);font-size:22px;font-weight:500}
+.hero-badge{position:absolute;right:6%;top:150px;z-index:2;width:150px;height:150px}
+.hero-badge svg{width:100%;height:100%;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-badge .core{position:absolute;inset:38px;border-radius:50%;background:var(--terra);display:flex;align-items:center;justify-content:center}
+.hero-badge .core svg{width:34px;height:34px;animation:none}
+.hero-line{position:absolute;left:32px;top:120px;bottom:40px;width:1px;background:linear-gradient(var(--line-l),transparent);z-index:2}
+
+/* ---------- about ---------- */
+.about{padding:130px 0 120px;background:var(--milk)}
+.about .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:90px;align-items:center}
+.about .h2{margin:22px 0 28px}
+.about p+p{margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
+.fact{border-top:1px solid var(--line);padding-top:22px}
+.fact-ic{width:48px;height:48px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--terra);margin-bottom:16px}
+.fact-ic svg{width:24px;height:24px}
+.fact b{display:block;font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.2;margin-bottom:6px}
+.fact span{font-size:14px;color:var(--muted);line-height:1.5;display:block}
+.collage{position:relative;height:660px}
+.collage .c{position:absolute;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.c1{left:0;top:0;width:58%;height:78%}
+.c2{right:0;top:12%;width:46%;height:46%}
+.c3{right:6%;bottom:0;width:52%;height:36%;border:8px solid var(--milk)}
+.collage-stamp{position:absolute;left:44%;bottom:6%;width:130px;height:130px;border-radius:50%;background:var(--coffee);color:var(--milk);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3;box-shadow:var(--shadow-s)}
+.collage-stamp b{font-family:var(--serif);font-size:40px;font-weight:500;line-height:1}
+.collage-stamp span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:6px}
+.collage-deco{position:absolute;left:-30px;bottom:60px;width:180px;height:180px;border:1px solid var(--terra);border-radius:50%;opacity:.35}
+
+/* ---------- menu ---------- */
+.menu{padding:120px 0;background:var(--cream)}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:48px}
+.menu-head .h2{margin-top:18px}
+.menu-grid{display:grid;grid-template-columns:340px 1fr;gap:70px}
+.menu-photo{position:relative;border-radius:200px 200px var(--r) var(--r);overflow:hidden;height:560px;box-shadow:var(--shadow)}
+.menu-photo img{width:100%;height:100%;object-fit:cover}
+.menu-photo figcaption{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(251,247,240,.94);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--muted);line-height:1.45}
+.menu-photo figcaption b{display:block;color:var(--coffee);font-family:var(--serif);font-size:19px;font-weight:500;margin-bottom:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.tab{height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:15px;font-weight:500;transition:all .25s}
+.tab:hover{border-color:var(--coffee)}
+.tab.active{background:var(--coffee);color:var(--milk);border-color:var(--coffee)}
+.panel{display:none;grid-template-columns:1fr 1fr;gap:6px 56px}
+.panel.active{display:grid;animation:fade .45s ease}
+@keyframes fade{from{transform:translateY(8px)}to{transform:none}}
+.item{padding:16px 0}
+.item-top{display:flex;align-items:baseline;gap:12px}
+.item-top b{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.25}
+.item-top i{flex:1;border-bottom:2px dotted rgba(42,25,17,.3);transform:translateY(-6px);min-width:20px}
+.item-top span{font-weight:600;font-size:17px;white-space:nowrap}
+.item p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.5}
+.item .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);border:1px solid var(--terra-l);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:4px;font-family:var(--sans)}
+.menu-note{margin-top:28px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.menu-note svg{width:18px;height:18px;color:var(--terra);flex:none}
+
+/* ---------- breakfast ---------- */
+.breakfast{padding:120px 0;background:var(--milk)}
+.bf-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:stretch}
+.bf-photo{position:relative;border-radius:var(--r);overflow:hidden;min-height:640px;box-shadow:var(--shadow)}
+.bf-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bf-time{position:absolute;left:24px;top:24px;background:var(--milk);border-radius:999px;padding:10px 20px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px}
+.bf-time svg{width:18px;height:18px;color:var(--terra)}
+.bf-combo{position:absolute;right:24px;bottom:24px;background:var(--terra);color:var(--white);border-radius:18px;padding:18px 22px;max-width:250px}
+.bf-combo b{font-family:var(--serif);font-size:24px;font-weight:500;display:block;line-height:1.15}
+.bf-combo span{font-size:14px;opacity:.9}
+.bf-side .h2{margin:20px 0 18px}
+.bf-cards{display:grid;gap:16px;margin-top:36px}
+.bf-card{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;padding:22px 26px;border:1px solid var(--line);border-radius:var(--r);background:var(--white);transition:transform .3s,box-shadow .3s,border-color .3s}
+.bf-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-s);border-color:transparent}
+.bf-ic{width:64px;height:64px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--coffee-2)}
+.bf-ic svg{width:32px;height:32px}
+.bf-card h3{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.2}
+.bf-card p{font-size:14px;color:var(--muted);line-height:1.45;margin-top:4px}
+.bf-card small{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.bf-price{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--terra);white-space:nowrap}
+
+/* ---------- gallery ---------- */
+.gallery{padding:120px 0;background:var(--coffee);color:var(--milk)}
+.gallery .eyebrow{color:var(--terra-l)}
+.gal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:48px}
+.gal-head .h2{margin-top:18px}
+.gal-head .h2 em{color:var(--terra-l)}
+.gal-head p{max-width:360px;opacity:.75;font-size:16px}
+.mosaic{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.1fr;grid-template-rows:290px 290px;gap:16px}
+.mosaic figure{position:relative;border-radius:18px;overflow:hidden}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.mosaic figure:hover img{transform:scale(1.06)}
+.mosaic figcaption{position:absolute;left:16px;bottom:14px;font-size:13px;font-weight:500;background:rgba(27,15,9,.55);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.35s}
+.mosaic figure:hover figcaption{opacity:1;transform:none}
+.m1{grid-row:span 2}
+.m2{grid-column:span 2}
+.m5{grid-row:span 2}
+.m1 img{object-position:center 70%}
+
+/* ---------- beans ---------- */
+.beans{padding:120px 0;background:var(--cream)}
+.beans-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+.beans-head .h2{margin-top:18px}
+.perks{display:flex;gap:28px;flex-wrap:wrap}
+.perk{display:flex;gap:12px;align-items:center;font-size:15px;font-weight:500}
+.perk i{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--terra);flex:none}
+.perk svg{width:20px;height:20px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pack{background:var(--milk);border-radius:var(--r);padding:34px 30px 30px;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.pack:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.bag-stage{height:250px;border-radius:16px;background:radial-gradient(circle at 50% 70%,var(--cream-2),transparent 70%);display:flex;align-items:flex-end;justify-content:center;margin-bottom:26px;position:relative}
+.bag{position:relative;width:150px;height:210px;background:linear-gradient(100deg,var(--kraft-d),var(--kraft) 30%,#d6b68d 55%,var(--kraft) 80%,var(--kraft-d));border-radius:6px 6px 10px 10px;box-shadow:0 26px 30px -18px rgba(42,25,17,.6)}
+.bag::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 6px);border-radius:6px 6px 0 0;border-bottom:1px solid rgba(42,25,17,.25)}
+.bag-label{position:absolute;left:16px;right:16px;top:52px;bottom:24px;border-radius:4px;padding:14px 10px;text-align:center;color:var(--milk);display:flex;flex-direction:column;align-items:center;gap:6px}
+.bag-label svg{width:26px;height:26px;flex:none}
+.bag-label b{font-family:var(--serif);font-size:17px;font-weight:500;line-height:1.1;font-style:italic}
+.bag-label small{font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.bag-label .ln{width:30px;height:1px;background:currentColor;opacity:.6}
+.l1{background:var(--terra)}
+.l2{background:var(--coffee-2)}
+.l3{background:#556147}
+.pack-origin{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:600}
+.pack h3{font-family:var(--serif);font-size:27px;font-weight:500;line-height:1.15;margin:8px 0 10px}
+.notes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.notes span{font-size:13px;padding:4px 12px;border-radius:999px;background:var(--cream);color:var(--coffee-3)}
+.roast{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:24px}
+.roast i{display:flex;gap:4px}
+.roast i b{width:18px;height:6px;border-radius:3px;background:var(--cream-2)}
+.roast i b.on{background:var(--coffee-3)}
+.pack-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px;border-top:1px solid var(--line)}
+.pack-price{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1}
+.pack-price small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:4px}
+.pack .btn{height:48px;padding:0 22px;font-size:14px}
+.pack .btn.added{background:var(--terra)}
+
+/* ---------- reviews ---------- */
+.reviews{padding:120px 0;background:var(--milk)}
+.rev-head{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:56px}
+.rev-head .h2{margin-top:18px}
+.rating{display:flex;align-items:center;gap:20px;padding:20px 28px;border:1px solid var(--line);border-radius:var(--r)}
+.rating b{font-family:var(--serif);font-size:56px;font-weight:500;line-height:1}
+.rating small{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+.stars{display:flex;gap:3px;color:var(--terra)}
+.stars svg{width:16px;height:16px}
+.rev-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+.rev{border-radius:var(--r);padding:36px 32px;background:var(--cream);display:flex;flex-direction:column;position:relative}
+.rev.big{background:var(--coffee);color:var(--milk)}
+.rev.big p{font-size:21px}
+.rev .q{font-family:var(--serif);font-size:90px;line-height:.6;color:var(--terra);height:40px}
+.rev p{font-family:var(--serif);font-size:18px;line-height:1.5;margin:16px 0 28px}
+.rev-who{margin-top:auto;display:flex;align-items:center;gap:14px;padding-top:22px;border-top:1px solid var(--line)}
+.rev.big .rev-who{border-color:var(--line-l)}
+.ava{width:48px;height:48px;border-radius:50%;background:var(--terra);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;flex:none}
+.ava.a2{background:var(--coffee-3)}.ava.a3{background:#6b7a5a}
+.rev-who b{display:block;font-size:15px}
+.rev-who small{font-size:13px;color:var(--muted)}
+.rev.big .rev-who small{color:rgba(251,247,240,.65)}
+.rev-who .stars{margin-left:auto}
+
+/* ---------- booking ---------- */
+.booking{padding:110px 0;background:var(--coffee);color:var(--milk)}
+.booking .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+.bk-photo{position:relative;border-radius:var(--r) 0 0 var(--r);overflow:hidden;min-height:700px}
+.bk-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bk-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(27,15,9,.95) 10%,rgba(27,15,9,.55) 55%,rgba(27,15,9,.1) 85%)}
+.bk-text{position:absolute;left:44px;right:44px;bottom:44px;z-index:2}
+.bk-text .eyebrow{color:var(--terra-l)}
+.bk-text .h2{margin:16px 0 16px}
+.bk-text .h2 em{color:var(--terra-l)}
+.bk-text p{opacity:.8;max-width:420px}
+.bk-list{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap;font-size:14px}
+.bk-list span{display:flex;align-items:center;gap:8px}
+.bk-list svg{width:18px;height:18px;color:var(--terra-l)}
+.form-card{background:var(--milk);color:var(--coffee);border-radius:0 var(--r) var(--r) 0;padding:54px 54px 48px;display:flex;flex-direction:column}
+.form-card h3{font-family:var(--serif);font-size:34px;font-weight:500;line-height:1.1}
+.form-card>p{color:var(--muted);font-size:15px;margin:8px 0 30px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.field input,.field select{height:54px;border:1px solid var(--line);border-radius:14px;background:var(--white);padding:0 18px;font-size:16px;outline:none;transition:border-color .25s,box-shadow .25s;width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237b6555' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;padding-right:40px}
+.field input:focus,.field select:focus{border-color:var(--terra);box-shadow:0 0 0 4px rgba(192,96,59,.14)}
+.stepper{display:flex;align-items:center;height:54px;border:1px solid var(--line);border-radius:14px;background:var(--white);overflow:hidden}
+.stepper button{width:54px;height:100%;border:0;background:none;cursor:pointer;font-size:22px;color:var(--terra);transition:background .2s}
+.stepper button:hover{background:var(--cream)}
+.stepper output{flex:1;text-align:center;font-weight:600;font-size:16px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted);margin-top:22px;cursor:pointer;line-height:1.5}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.check .box{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--kraft-d);flex:none;display:flex;align-items:center;justify-content:center;transition:.2s;margin-top:1px;background:var(--white)}
+.check .box svg{width:14px;height:14px;color:var(--white);opacity:0}
+.check input:checked+.box{background:var(--terra);border-color:var(--terra)}
+.check input:checked+.box svg{opacity:1}
+.check input:focus-visible+.box{box-shadow:0 0 0 4px rgba(192,96,59,.2)}
+.check a{color:var(--terra);text-decoration:underline;text-underline-offset:3px}
+.form-card .btn{margin-top:26px;width:100%}
+.btn:disabled{background:var(--cream-2);color:var(--muted);cursor:not-allowed}
+.btn:disabled svg{transform:none}
+.success{display:none;margin-top:20px;padding:18px 20px;border-radius:14px;background:#e6efdc;color:#3e5a2a;font-weight:500;align-items:center;gap:12px}
+.success.show{display:flex}
+.success svg{width:24px;height:24px;flex:none}
+
+/* ---------- contacts ---------- */
+.contacts{padding:120px 0 110px;background:var(--cream)}
+.ct-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:stretch}
+.ct-grid .h2{margin:18px 0 34px}
+.ct-list{display:grid;gap:0}
+.ct-row{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
+.ct-row:last-child{border-bottom:1px solid var(--line)}
+.ct-row i{width:48px;height:48px;border-radius:50%;background:var(--milk);display:flex;align-items:center;justify-content:center;color:var(--terra)}
+.ct-row svg{width:22px;height:22px}
+.ct-row small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ct-row b{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.3}
+.ct-row span{display:block;font-size:14px;color:var(--muted)}
+.map{position:relative;border-radius:var(--r);overflow:hidden;background:#efe4d2;min-height:560px;box-shadow:var(--shadow-s)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map-card{position:absolute;left:24px;bottom:24px;background:var(--milk);border-radius:16px;padding:16px 20px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow-s);max-width:calc(100% - 48px)}
+.map-card b{font-family:var(--serif);font-size:18px;font-weight:500;display:block}
+.map-card span{font-size:13px;color:var(--muted)}
+.map-card .btn{height:42px;padding:0 18px;font-size:13px;margin-left:8px}
+.pin-pulse{transform-origin:center;transform-box:fill-box;animation:pinp 2.2s infinite}
+@keyframes pinp{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+
+/* ---------- footer ---------- */
+.footer{background:var(--coffee);color:var(--milk);padding:80px 0 34px}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:50px;border-bottom:1px solid var(--line-l)}
+.ft-top .logo em{color:var(--terra-l)}
+.ft-top p{font-size:14px;opacity:.65;margin-top:18px;max-width:300px}
+.ft-col h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;font-weight:600;margin-bottom:16px}
+.ft-col a,.ft-col span{display:block;font-size:15px;padding:4px 0;opacity:.9}
+.ft-col a:hover{color:var(--terra-l)}
+.ft-big{font-family:var(--serif);font-style:italic;font-size:clamp(60px,12vw,180px);line-height:1;opacity:.07;text-align:center;margin:30px 0 10px;white-space:nowrap;letter-spacing:-.02em}
+.ft-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;opacity:.6}
+.ft-bot a{text-decoration:underline;text-underline-offset:3px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--coffee);color:var(--milk);padding:14px 22px;border-radius:999px;font-size:14px;font-weight:500;z-index:80;transition:transform .4s;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+.toast svg{width:18px;height:18px;color:var(--terra-l)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .nav{gap:22px}
+  .head-phone{display:none}
+  .about .wrap{gap:56px}
+  .menu-grid{grid-template-columns:280px 1fr;gap:44px}
+}
+@media (max-width:1000px){
+  .wrap{padding:0 24px}
+  .nav{position:fixed;inset:0;background:var(--coffee);color:var(--milk);flex-direction:column;justify-content:center;align-items:center;gap:26px;font-family:var(--serif);font-size:30px;opacity:0;pointer-events:none;transition:opacity .35s;z-index:-1}
+  .menu-open .nav{opacity:1;pointer-events:auto}
+  .menu-open.header{color:var(--milk);background:transparent;box-shadow:none}
+  .menu-open .logo em{color:var(--terra-l)}
+  .burger{display:flex}
+  .head-right .btn{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .hours{width:100%;max-width:420px}
+  .hero-badge{display:none}
+  .about .wrap,.bf-grid,.ct-grid,.booking .wrap,.beans-head,.rev-head{grid-template-columns:1fr}
+  .beans-head,.rev-head{gap:28px}
+  .bf-grid,.ct-grid{gap:48px}
+  .collage{height:560px}
+  .menu-grid{grid-template-columns:1fr}
+  .menu-photo{display:none}
+  .bf-photo{min-height:480px}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,240px)}
+  .m1{grid-row:span 2}.m2{grid-column:span 1}.m5{grid-row:span 1;grid-column:span 2}
+  .packs{grid-template-columns:1fr 1fr}
+  .packs .pack:last-child{grid-column:span 2}
+  .rev-grid{grid-template-columns:1fr 1fr}
+  .rev.big{grid-column:span 2}
+  .bk-photo{border-radius:var(--r) var(--r) 0 0;min-height:460px}
+  .form-card{border-radius:0 0 var(--r) var(--r)}
+  .ft-top{grid-template-columns:1fr 1fr}
+  .map{min-height:440px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .header .wrap{height:72px}
+  .logo{font-size:21px}
+  .logo svg{width:34px;height:34px}
+  .hero{min-height:700px}
+  .hero .wrap{padding-bottom:40px;gap:28px}
+  .hero-tag{font-size:12px;margin-bottom:22px}
+  .hero h1{font-size:64px}
+  .hero-slogan{font-size:20px;margin:18px 0 26px}
+  .hero-slogan::before{display:none}
+  .hero-btns .btn{flex:1 1 100%}
+  .hours{padding:20px}
+  .hours-row b{font-size:19px}
+  .hero-line{display:none}
+  .about,.menu,.breakfast,.gallery,.beans,.reviews,.booking,.contacts{padding:80px 0}
+  .facts{grid-template-columns:1fr;gap:0;margin-top:34px}
+  .fact{display:grid;grid-template-columns:48px 1fr;gap:4px 16px;padding:18px 0}
+  .fact-ic{grid-row:span 2;margin:0}
+  .collage{height:420px}
+  .collage-stamp{width:100px;height:100px;left:38%}
+  .collage-stamp b{font-size:30px}
+  .collage-deco{display:none}
+  .menu-head,.gal-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:-18px;margin-right:-18px;padding:0 18px 18px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none}
+  .panel.active{grid-template-columns:1fr}
+  .item-top b{font-size:20px}
+  .bf-photo{min-height:360px}
+  .bf-combo{left:16px;right:16px;bottom:16px;max-width:none;padding:14px 18px}
+  .bf-card{grid-template-columns:52px 1fr;padding:18px;gap:14px}
+  .bf-ic{width:52px;height:52px}
+  .bf-price{grid-column:2;font-size:22px}
+  .mosaic{grid-template-rows:repeat(4,170px);gap:10px}
+  .packs{grid-template-columns:1fr}
+  .packs .pack:last-child{grid-column:auto}
+  .rev-grid{grid-template-columns:1fr}
+  .rev.big{grid-column:auto}
+  .rev.big p{font-size:19px}
+  .rating{padding:16px 20px}
+  .rating b{font-size:44px}
+  .bk-photo{min-height:420px}
+  .bk-text{left:22px;right:22px;bottom:26px}
+  .form-card{padding:34px 20px}
+  .form-card h3{font-size:28px}
+  .fgrid{grid-template-columns:1fr}
+  .ct-row b{font-size:19px}
+  .map{min-height:380px}
+  .map-card{left:12px;right:12px;bottom:12px;max-width:none;flex-wrap:wrap}
+  .map-card .btn{margin-left:0}
+  .ft-top{grid-template-columns:1fr}
+  .footer{padding:60px 0 28px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="20" cy="24" rx="7.5" ry="10" transform="rotate(-28 20 24)" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15.6 31.2c3.2-3.6 3.6-8.6 8.8-14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M17 11c-1.6-1.6 1.6-3 0-5M21.5 11c-1.6-1.6 1.6-3 0-5M26 12c-1.6-1.6 1.6-3 0-5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(-30 12 12)" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 19c2.6-3 3-7.4 7.6-14" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 22V8M12 12c-3 0-4.5-2-4.5-4.5C10.5 7.5 12 9.5 12 12zm0 0c3 0 4.5-2 4.5-4.5C13.5 7.5 12 9.5 12 12zm0 5c-3 0-4.5-2-4.5-4.5 3 0 4.5 2 4.5 4.5zm0 0c3 0 4.5-2 4.5-4.5-3 0-4.5 2-4.5 4.5zM12 7.5c-1.4-1-1.4-3.5 0-5.5 1.4 2 1.4 4.5 0 5.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9S14.6 18.4 12 21c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.4-2.3 1.4a11 11 0 0 0 6.2 6.2l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 6c-1-1 1-2 0-3.5M12.5 6c-1-1 1-2 0-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.4 3.4 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.4 3.5 5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5v3h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="1.8" fill="var(--cream)" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17.5" r="1.8" fill="var(--cream)" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21c-4 0-6.5-2.7-6.5-6.3 0-4.2 4-6 4.5-10.7 3 1.6 4.5 4.2 4.5 6.5 1-.6 1.6-1.6 1.8-2.8 1.5 1.5 2.2 4 2.2 6 0 4.4-2.6 7.3-6.5 7.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-egg" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="13" ry="11" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 20.5c1.5 1.3 3.5 2 5.5 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-pancake" viewBox="0 0 32 32"><ellipse cx="16" cy="22" rx="12" ry="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 18.5c0 2.2 4.9 4 11 4s11-1.8 11-4M6 14.5c0 2.2 4.5 4 10 4s10-1.8 10-4c0-2.2-4.5-4-10-4s-10 1.8-10 4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 10.5c0-1.5 1-2.5 2.5-3.5 1 1.2 1.3 2.4 1 3.6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-toast" viewBox="0 0 32 32"><path d="M7 27V14.5A5.5 5.5 0 0 1 5 10a5.5 5.5 0 0 1 5.5-5.5h11A5.5 5.5 0 0 1 27 10a5.5 5.5 0 0 1-2 4.5V27z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="13" cy="18" rx="3.2" ry="4.2" transform="rotate(-20 13 18)" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20.5" cy="16.5" r="1.4" fill="currentColor"/><circle cx="19.5" cy="22" r="1.2" fill="currentColor"/></symbol>
+</svg>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Зерно и пар — на главную"><svg><use href="#i-logo"/></svg><span>Зерно <em>и</em> пар</span></a>
+    <nav class="nav" id="nav">
+      <a href="#about">О нас</a>
+      <a href="#menu">Меню</a>
+      <a href="#breakfast">Завтраки</a>
+      <a href="#beans">Зерно</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="head-right">
+      <a href="tel:+79000000000" class="head-phone">+7 (900) 000-00-00</a>
+      <a href="#booking" class="btn btn-terra">Забронировать</a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero" id="top" data-shot>
+  <div class="hero-bg"><img src="img/hero.jpg" alt="Зал кофейни «Зерно и пар» с баром и витриной выпечки"></div>
+  <div class="hero-line"></div>
+  <div class="hero-badge" aria-hidden="true">
+    <svg viewBox="0 0 150 150"><defs><path id="circ" d="M75 75m-60 0a60 60 0 1 1 120 0a60 60 0 1 1-120 0"/></defs><text fill="#fbf7f0" font-family="Inter" font-size="11.5" letter-spacing="3.6"><textPath href="#circ">СВЕЖАЯ ОБЖАРКА · ВЫПЕЧКА · С 7 УТРА · </textPath></text></svg>
+    <div class="core"><svg style="color:#fff"><use href="#i-bean"/></svg></div>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="hero-tag"><b>С 2019</b> Кофейня-пекарня на ул. Примерной</div>
+      <h1>Зерно<br><em>и пар</em></h1>
+      <p class="hero-slogan">Свежая обжарка и выпечка с 7 утра</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-terra">Меню <svg><use href="#i-arrow"/></svg></a>
+        <a href="#booking" class="btn btn-ghost">Забронировать столик</a>
+      </div>
+    </div>
+    <aside class="hours">
+      <div class="hours-top"><span>Часы работы</span><span class="open-dot"><i></i>Открыто</span></div>
+      <div class="hours-row"><span>Пн — Пт</span><b>7:00 — 22:00</b></div>
+      <div class="hours-row"><span>Сб — Вс</span><b>8:00 — 23:00</b></div>
+      <div class="hours-row"><span>Завтраки</span><b>весь день</b></div>
+    </aside>
+  </div>
+</section>
+
+<!-- 2. ABOUT -->
+<section class="about" id="about" data-shot>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">01 — О нас</span>
+      <h2 class="h2">Пекарня, где <em>пахнет</em> кофе с самого утра</h2>
+      <p class="lead">Мы начинали с маленького ростера на шесть килограммов и одной печи. Сегодня «Зерно и пар» — это кофейня на сорок мест, собственная обжарка и пекарня, которая просыпается раньше города.</p>
+      <p class="lead">Мы не гонимся за модой: варим понятный, честный кофе, печём по классическим рецептам на французском масле и знаем постоянных гостей по имени.</p>
+      <div class="facts">
+        <div class="fact"><div class="fact-ic"><svg><use href="#i-fire"/></svg></div><b>Своя обжарка</b><span>Жарим небольшими партиями дважды в неделю — зерну не больше 14 дней.</span></div>
+        <div class="fact"><div class="fact-ic"><svg><use href="#i-wheat"/></svg></div><b>Выпечка каждое утро</b><span>Пекари начинают в 4:30, первые круассаны — на витрине к 7:00.</span></div>
+        <div class="fact"><div class="fact-ic"><svg><use href="#i-globe"/></svg></div><b>Эфиопия и Колумбия</b><span>Зерно спешелти от фермерских кооперативов, оценка от 84 баллов.</span></div>
+      </div>
+    </div>
+    <div class="collage">
+      <div class="collage-deco"></div>
+      <figure class="c c1"><img src="img/interer.jpg" alt="Интерьер кофейни: кирпичные стены и тёплый свет"></figure>
+      <figure class="c c2"><img src="img/barista.jpg" alt="Бариста за кофемашиной"></figure>
+      <figure class="c c3"><img src="img/kruassany.jpg" alt="Свежие круассаны на витрине"></figure>
+      <div class="collage-stamp"><b>4:30</b><span>печь<br>разогрета</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MENU -->
+<section class="menu" id="menu" data-shot>
+  <div class="wrap">
+    <div class="menu-head">
+      <div><span class="eyebrow">02 — Меню</span><h2 class="h2">Что у нас <em>сегодня</em></h2></div>
+      <p class="lead">Молоко можно заменить на овсяное, миндальное или кокосовое — без доплаты по утрам до 10:00.</p>
+    </div>
+    <div class="menu-grid">
+      <figure class="menu-photo"><img src="img/latte.jpg" alt="Бариста наливает молоко в капучино" style="object-position:center 62%"><figcaption><b>Флэт уайт на «Колумбии»</b>Хит гостей: плотный, сладкий, с нотами карамели.</figcaption></figure>
+      <div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-tab="coffee">Кофе</button>
+          <button class="tab" role="tab" data-tab="tea">Чай и другое</button>
+          <button class="tab" role="tab" data-tab="bf">Завтраки</button>
+          <button class="tab" role="tab" data-tab="bake">Выпечка</button>
+          <button class="tab" role="tab" data-tab="dess">Десерты</button>
+        </div>
+
+        <div class="panel active" data-panel="coffee">
+          <div class="item"><div class="item-top"><b>Эспрессо</b><i></i><span>190 ₽</span></div><p>30 мл, наша смесь «Пар» — шоколад и орех</p></div>
+          <div class="item"><div class="item-top"><b>Американо</b><i></i><span>230 ₽</span></div><p>250 мл, двойной эспрессо и горячая вода</p></div>
+          <div class="item"><div class="item-top"><b>Капучино</b><i></i><span>290 ₽</span></div><p>250 / 350 мл, плотная бархатная пена</p></div>
+          <div class="item"><div class="item-top"><b>Флэт уайт<span class="tag">хит</span></b><i></i><span>330 ₽</span></div><p>200 мл, двойной ристретто на моносорте</p></div>
+          <div class="item"><div class="item-top"><b>Латте</b><i></i><span>320 ₽</span></div><p>350 мл, сироп на выбор +50 ₽</p></div>
+          <div class="item"><div class="item-top"><b>Раф лавандовый</b><i></i><span>370 ₽</span></div><p>350 мл, сливки, лаванда, ваниль</p></div>
+          <div class="item"><div class="item-top"><b>Фильтр-кофе</b><i></i><span>260 ₽</span></div><p>300 мл, воронка или батч-брю, сорт дня</p></div>
+          <div class="item"><div class="item-top"><b>Колд брю<span class="tag">новинка</span></b><i></i><span>310 ₽</span></div><p>300 мл, 16 часов холодной экстракции</p></div>
+        </div>
+
+        <div class="panel" data-panel="tea">
+          <div class="item"><div class="item-top"><b>Сенча</b><i></i><span>360 ₽</span></div><p>Чайник 500 мл, японский зелёный чай</p></div>
+          <div class="item"><div class="item-top"><b>Шу пуэр</b><i></i><span>390 ₽</span></div><p>Чайник 500 мл, землистый, с нотой какао</p></div>
+          <div class="item"><div class="item-top"><b>Облепиховый</b><i></i><span>380 ₽</span></div><p>Облепиха, апельсин, мёд, розмарин</p></div>
+          <div class="item"><div class="item-top"><b>Матча латте</b><i></i><span>380 ₽</span></div><p>350 мл, церемониальная матча</p></div>
+          <div class="item"><div class="item-top"><b>Какао на сливках</b><i></i><span>320 ₽</span></div><p>Бельгийский шоколад 54%, маршмеллоу</p></div>
+          <div class="item"><div class="item-top"><b>Чай-масала</b><i></i><span>340 ₽</span></div><p>Чёрный чай, кардамон, имбирь, корица</p></div>
+          <div class="item"><div class="item-top"><b>Лимонад «Груша-тархун»</b><i></i><span>330 ₽</span></div><p>400 мл, домашний сироп</p></div>
+          <div class="item"><div class="item-top"><b>Свежевыжатый сок</b><i></i><span>390 ₽</span></div><p>Апельсин, яблоко или грейпфрут</p></div>
+        </div>
+
+        <div class="panel" data-panel="bf">
+          <div class="item"><div class="item-top"><b>Сырники<span class="tag">хит</span></b><i></i><span>490 ₽</span></div><p>Сметана, ягодный соус, 3 шт.</p></div>
+          <div class="item"><div class="item-top"><b>Омлет с беконом</b><i></i><span>520 ₽</span></div><p>Три яйца, хрустящий бекон, тост на закваске</p></div>
+          <div class="item"><div class="item-top"><b>Шакшука</b><i></i><span>560 ₽</span></div><p>Томаты, перец, два яйца, фета, фокачча</p></div>
+          <div class="item"><div class="item-top"><b>Круассан с лососем</b><i></i><span>690 ₽</span></div><p>Слабосолёный лосось, крем-чиз, яйцо пашот</p></div>
+          <div class="item"><div class="item-top"><b>Гранола с йогуртом</b><i></i><span>410 ₽</span></div><p>Домашняя гранола, греческий йогурт, ягоды</p></div>
+          <div class="item"><div class="item-top"><b>Овсяная каша</b><i></i><span>350 ₽</span></div><p>На молоке, карамелизированная груша, орехи</p></div>
+          <div class="item"><div class="item-top"><b>Бенедикт с ветчиной</b><i></i><span>590 ₽</span></div><p>Бриошь, пашот, голландский соус</p></div>
+          <div class="item"><div class="item-top"><b>Авокадо-тост</b><i></i><span>540 ₽</span></div><p>Хлеб на закваске, авокадо, яйцо, кунжут</p></div>
+        </div>
+
+        <div class="panel" data-panel="bake">
+          <div class="item"><div class="item-top"><b>Круассан классический</b><i></i><span>190 ₽</span></div><p>Французское масло 82%, 27 слоёв</p></div>
+          <div class="item"><div class="item-top"><b>Пан о шоколя</b><i></i><span>230 ₽</span></div><p>Две палочки бельгийского шоколада</p></div>
+          <div class="item"><div class="item-top"><b>Миндальный круассан<span class="tag">хит</span></b><i></i><span>290 ₽</span></div><p>Франжипан, миндальные лепестки</p></div>
+          <div class="item"><div class="item-top"><b>Улитка с кардамоном</b><i></i><span>260 ₽</span></div><p>По шведскому рецепту, сахарная глазурь</p></div>
+          <div class="item"><div class="item-top"><b>Хлеб на закваске</b><i></i><span>340 ₽</span></div><p>Пшенично-ржаной, 600 г, 36 часов брожения</p></div>
+          <div class="item"><div class="item-top"><b>Фокачча</b><i></i><span>280 ₽</span></div><p>Розмарин, морская соль, оливковое масло</p></div>
+          <div class="item"><div class="item-top"><b>Слойка с яблоком</b><i></i><span>210 ₽</span></div><p>Печёное яблоко, корица, крамбл</p></div>
+          <div class="item"><div class="item-top"><b>Бриошь с ветчиной</b><i></i><span>320 ₽</span></div><p>Ветчина, сыр гауда, дижонская горчица</p></div>
+        </div>
+
+        <div class="panel" data-panel="dess">
+          <div class="item"><div class="item-top"><b>Баскский чизкейк<span class="tag">хит</span></b><i></i><span>420 ₽</span></div><p>Карамельная корочка, нежная середина</p></div>
+          <div class="item"><div class="item-top"><b>Медовик</b><i></i><span>390 ₽</span></div><p>Гречишный мёд, сметанный крем</p></div>
+          <div class="item"><div class="item-top"><b>Морковный торт</b><i></i><span>410 ₽</span></div><p>Грецкий орех, апельсин, крем-чиз</p></div>
+          <div class="item"><div class="item-top"><b>Тарт с ягодами</b><i></i><span>450 ₽</span></div><p>Песочная основа, заварной крем, сезонные ягоды</p></div>
+          <div class="item"><div class="item-top"><b>Канеле</b><i></i><span>180 ₽</span></div><p>Ром, ваниль, хрустящая карамельная корка</p></div>
+          <div class="item"><div class="item-top"><b>Тирамису</b><i></i><span>430 ₽</span></div><p>На нашем эспрессо, маскарпоне</p></div>
+          <div class="item"><div class="item-top"><b>Шоколадный фондан</b><i></i><span>440 ₽</span></div><p>Подаём тёплым, с шариком пломбира</p></div>
+          <div class="item"><div class="item-top"><b>Макарон, 3 шт.</b><i></i><span>330 ₽</span></div><p>Фисташка, солёная карамель, малина</p></div>
+        </div>
+        <p class="menu-note"><svg><use href="#i-leaf"/></svg>Цены указаны в рублях, включая НДС. Аллергены и КБЖУ — уточняйте у бариста.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. BREAKFAST -->
+<section class="breakfast" id="breakfast" data-shot>
+  <div class="wrap">
+    <div class="bf-grid">
+      <div class="bf-photo">
+        <img src="img/zavtrak.jpg" alt="Капучино и круассаны на деревянном столе">
+        <span class="bf-time"><svg><use href="#i-clock"/></svg>Подаём с 7:00 до закрытия</span>
+        <div class="bf-combo"><b>Кофе + круассан</b><span>за 390 ₽ до 11:00 по будням</span></div>
+      </div>
+      <div class="bf-side">
+        <span class="eyebrow">03 — Завтраки весь день</span>
+        <h2 class="h2">Проспали утро? <em>Завтрак</em> всё равно ваш</h2>
+        <p class="lead">Не делим день на «до 12» и «после». Сырники в шесть вечера — нормально, если вам так хочется.</p>
+        <div class="bf-cards">
+          <article class="bf-card"><div class="bf-ic"><svg><use href="#i-pancake"/></svg></div><div><h3>Сырники с ягодами</h3><p>Фермерский творог, ягодный соус, сметана</p><small>220 г · 3 шт.</small></div><div class="bf-price">490 ₽</div></article>
+          <article class="bf-card"><div class="bf-ic"><svg><use href="#i-egg"/></svg></div><div><h3>Шакшука на сковороде</h3><p>Томаты, сладкий перец, яйца, фета, фокачча</p><small>380 г</small></div><div class="bf-price">560 ₽</div></article>
+          <article class="bf-card"><div class="bf-ic"><svg><use href="#i-toast"/></svg></div><div><h3>Круассан с лососем</h3><p>Яйцо пашот, крем-чиз, свежий шпинат</p><small>240 г</small></div><div class="bf-price">690 ₽</div></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. GALLERY -->
+<section class="gallery" id="gallery" data-shot>
+  <div class="wrap">
+    <div class="gal-head">
+      <div><span class="eyebrow">04 — Атмосфера</span><h2 class="h2">Место, куда <em>хочется</em> вернуться</h2></div>
+      <p>Кирпич, дерево, тёплые лампы и запах выпечки. Есть розетки у каждого второго стола и тихий зал для работы.</p>
+    </div>
+    <div class="mosaic">
+      <figure class="m1"><img src="img/interer.jpg" alt="Вечерний зал кофейни"><figcaption>Вечерний зал</figcaption></figure>
+      <figure class="m2"><img src="img/art.jpg" alt="Латте-арт в белой чашке" style="object-position:center 40%"><figcaption>Латте-арт от Димы</figcaption></figure>
+      <figure class="m5"><img src="img/kapuchino.jpg" alt="Капучино на деревянном столике"><figcaption>Капучино на «Эфиопии»</figcaption></figure>
+      <figure class="m3"><img src="img/kruassany.jpg" alt="Круассаны"><figcaption>Утренняя партия</figcaption></figure>
+      <figure class="m4"><img src="img/latte.jpg" alt="Бариста за работой" style="object-position:center 66%"><figcaption>За баром</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6. BEANS -->
+<section class="beans" id="beans" data-shot>
+  <div class="wrap">
+    <div class="beans-head">
+      <div><span class="eyebrow">05 — Кофе с собой и зерно</span><h2 class="h2">Заберите <em>наш кофе</em> домой</h2></div>
+      <div>
+        <p class="lead" style="margin-bottom:24px">Обжариваем под заказ и смелем под вашу турку, гейзер или воронку. Со своей кружкой — скидка 10% на любой напиток.</p>
+        <div class="perks">
+          <span class="perk"><i><svg><use href="#i-fire"/></svg></i>Обжарка не старше 14 дней</span>
+          <span class="perk"><i><svg><use href="#i-truck"/></svg></i>Доставка от 2 пачек</span>
+        </div>
+      </div>
+    </div>
+    <div class="packs">
+      <article class="pack">
+        <div class="bag-stage"><div class="bag"><div class="bag-label l1"><svg><use href="#i-logo"/></svg><small>Зерно и пар</small><span class="ln"></span><b>Эфиопия<br>Иргачеффе</b><small>фильтр</small></div></div></div>
+        <span class="pack-origin">Эфиопия · мытая</span>
+        <h3>Иргачеффе Кочере</h3>
+        <div class="notes"><span>бергамот</span><span>жасмин</span><span>абрикос</span></div>
+        <div class="roast">Обжарка <i><b class="on"></b><b class="on"></b><b></b><b></b><b></b></i> светлая</div>
+        <div class="pack-foot"><div class="pack-price">990 ₽<small>250 г, зерно или помол</small></div><button class="btn btn-dark add">В корзину</button></div>
+      </article>
+      <article class="pack">
+        <div class="bag-stage"><div class="bag"><div class="bag-label l2"><svg><use href="#i-logo"/></svg><small>Зерно и пар</small><span class="ln"></span><b>Колумбия<br>Уила</b><small>универсал</small></div></div></div>
+        <span class="pack-origin">Колумбия · мытая</span>
+        <h3>Уила Супремо</h3>
+        <div class="notes"><span>карамель</span><span>какао</span><span>красное яблоко</span></div>
+        <div class="roast">Обжарка <i><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b></i> средняя</div>
+        <div class="pack-foot"><div class="pack-price">890 ₽<small>250 г, зерно или помол</small></div><button class="btn btn-dark add">В корзину</button></div>
+      </article>
+      <article class="pack">
+        <div class="bag-stage"><div class="bag"><div class="bag-label l3"><svg><use href="#i-logo"/></svg><small>Зерно и пар</small><span class="ln"></span><b>Смесь<br>«Пар»</b><small>эспрессо</small></div></div></div>
+        <span class="pack-origin">Бразилия + Колумбия</span>
+        <h3>Эспрессо-смесь «Пар»</h3>
+        <div class="notes"><span>молочный шоколад</span><span>фундук</span></div>
+        <div class="roast">Обжарка <i><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b></i> тёмная</div>
+        <div class="pack-foot"><div class="pack-price">790 ₽<small>250 г, зерно или помол</small></div><button class="btn btn-dark add">В корзину</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="rev-head">
+      <div><span class="eyebrow">06 — Отзывы гостей</span><h2 class="h2">Говорят <em>наши гости</em></h2></div>
+      <div class="rating"><b>4,9</b><div><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><small>более 1 200 оценок на картах</small></div></div>
+    </div>
+    <div class="rev-grid">
+      <article class="rev big"><div class="q">“</div><p>Хожу сюда каждое утро перед работой уже второй год. Флэт уайт стабильно одинаково вкусный, а миндальный круассан — лучший, что я пробовала в Москве. Бариста помнят, что я беру, и начинают готовить, как только захожу.</p><div class="rev-who"><span class="ava">АК</span><div><b>Анна К.</b><small>постоянный гость</small></div><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div></div></article>
+      <article class="rev"><div class="q">“</div><p>Взял пачку «Эфиопии» для воронки — смололи ровно под неё и рассказали, какую температуру ставить. Дома получилось почти как у них.</p><div class="rev-who"><span class="ava a2">ДС</span><div><b>Дмитрий С.</b><small>покупает зерно</small></div></div></article>
+      <article class="rev"><div class="q">“</div><p>Отмечали с подругами день рождения в субботу днём. Забронировали столик на сайте, перезвонили через десять минут. Шакшука и баскский чизкейк — отдельная любовь.</p><div class="rev-who"><span class="ava a3">МВ</span><div><b>Мария В.</b><small>бронировала столик</small></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. BOOKING -->
+<section class="booking" id="booking" data-shot>
+  <div class="wrap">
+    <div class="bk-photo">
+      <img src="img/zerna.jpg" alt="Обжаренные кофейные зёрна">
+      <div class="bk-text">
+        <span class="eyebrow">07 — Бронирование</span>
+        <h2 class="h2">Оставим для вас <em>лучший</em> столик</h2>
+        <p>Бронь держим 15 минут. Для компаний от 8 человек соберём общий стол и предложим сет из выпечки.</p>
+        <div class="bk-list"><span><svg><use href="#i-check"/></svg>Без предоплаты</span><span><svg><use href="#i-check"/></svg>Подтверждаем звонком</span><span><svg><use href="#i-check"/></svg>Тихий зал по запросу</span></div>
+      </div>
+    </div>
+    <form class="form-card" id="bookForm" novalidate>
+      <h3>Бронь столика</h3>
+      <p>Заполните форму — администратор перезвонит и подтвердит бронь.</p>
+      <div class="fgrid">
+        <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" type="text" placeholder="Как к вам обращаться" required autocomplete="given-name"></div>
+        <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel" inputmode="tel"></div>
+        <div class="field"><label for="f-date">Дата</label><input id="f-date" name="date" type="date" required></div>
+        <div class="field"><label for="f-time">Время</label><select id="f-time" name="time" required></select></div>
+        <div class="field full"><label>Количество гостей</label><div class="stepper"><button type="button" id="gMinus" aria-label="Меньше гостей">−</button><output id="gOut">2 гостя</output><button type="button" id="gPlus" aria-label="Больше гостей">+</button></div></div>
+      </div>
+      <label class="check"><input type="checkbox" id="agree"><span class="box"><svg><use href="#i-check"/></svg></span><span>Я согласен(-на) на обработку персональных данных в соответствии с <a href="#">политикой конфиденциальности</a></span></label>
+      <button type="submit" class="btn btn-terra" id="bookBtn" disabled>Забронировать столик <svg><use href="#i-arrow"/></svg></button>
+      <div class="success" id="success" role="status"><svg><use href="#i-check"/></svg>Спасибо! Мы перезвоним в течение 15 минут</div>
+    </form>
+  </div>
+</section>
+
+<!-- 9. CONTACTS -->
+<section class="contacts" id="contacts" data-shot>
+  <div class="wrap">
+    <div class="ct-grid">
+      <div>
+        <span class="eyebrow">08 — Контакты</span>
+        <h2 class="h2">Заходите <em>на чашку</em></h2>
+        <div class="ct-list">
+          <div class="ct-row"><i><svg><use href="#i-pin"/></svg></i><div><small>Адрес</small><b>Москва, ул. Примерная, 12</b><span>5 минут пешком от метро, вход со двора</span></div></div>
+          <div class="ct-row"><i><svg><use href="#i-clock"/></svg></i><div><small>Часы работы</small><b>Пн–Пт 7:00–22:00</b><span>Сб–Вс 8:00–23:00, без выходных</span></div></div>
+          <div class="ct-row"><i><svg><use href="#i-phone"/></svg></i><div><small>Телефон</small><b><a href="tel:+79000000000">+7 (900) 000-00-00</a></b><span>Бронь и заказ зерна</span></div></div>
+          <div class="ct-row"><i><svg><use href="#i-mail"/></svg></i><div><small>Почта</small><b><a href="mailto:info@example.ru">info@example.ru</a></b><span>Сотрудничество и мероприятия</span></div></div>
+        </div>
+      </div>
+      <div class="map" role="img" aria-label="Схема проезда к кофейне">
+        <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice">
+          <rect width="700" height="560" fill="#efe4d2"/>
+          <path d="M-20 430 C120 400 200 470 330 450 S560 380 720 420 L720 500 C560 460 470 530 330 525 S120 480 -20 505Z" fill="#c9d3c4"/>
+          <rect x="430" y="40" width="200" height="150" rx="18" fill="#d9dfc6"/>
+          <circle cx="480" cy="90" r="16" fill="#c6cfae"/><circle cx="530" cy="130" r="22" fill="#c6cfae"/><circle cx="585" cy="80" r="14" fill="#c6cfae"/>
+          <g fill="#e5d6bf">
+            <rect x="40" y="40" width="150" height="110" rx="10"/><rect x="230" y="40" width="160" height="110" rx="10"/>
+            <rect x="40" y="200" width="150" height="150" rx="10"/><rect x="430" y="240" width="90" height="110" rx="10"/><rect x="560" y="240" width="110" height="110" rx="10"/>
+            <rect x="40" y="380" width="120" height="30" rx="8"/>
+          </g>
+          <rect x="230" y="200" width="160" height="150" rx="10" fill="#e9c9b4"/>
+          <g stroke="#fbf7f0" stroke-linecap="round" fill="none">
+            <path d="M0 175 H700" stroke-width="26"/>
+            <path d="M210 0 V420" stroke-width="18"/>
+            <path d="M410 0 V420" stroke-width="22"/>
+            <path d="M0 370 H700" stroke-width="16"/>
+            <path d="M540 175 V370" stroke-width="12"/>
+          </g>
+          <path d="M0 175 H700" stroke="#e5d6bf" stroke-width="1.5" stroke-dasharray="10 10"/>
+          <path d="M410 0 V420" stroke="#e5d6bf" stroke-width="1.5" stroke-dasharray="10 10"/>
+          <path d="M600 175 C560 175 470 175 410 175 C410 230 400 260 330 270" fill="none" stroke="#c0603b" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <g transform="translate(600 175)"><circle r="17" fill="#2a1911"/><text y="5" text-anchor="middle" font-family="Inter" font-size="14" font-weight="700" fill="#fbf7f0">М</text></g>
+          <text x="120" y="160" font-family="Inter" font-size="12" fill="#7b6555" letter-spacing="2">УЛ. ПРИМЕРНАЯ</text>
+          <text x="436" y="230" font-family="Inter" font-size="12" fill="#7b6555" letter-spacing="2" transform="rotate(90 436 230)">ПЕР. ТИХИЙ</text>
+          <text x="500" y="120" font-family="Playfair Display" font-style="italic" font-size="16" fill="#6f7b5c">сквер</text>
+          <text x="40" y="470" font-family="Playfair Display" font-style="italic" font-size="16" fill="#6f8a85">река</text>
+          <g transform="translate(330 270)">
+            <circle r="22" fill="#c0603b" opacity=".35" class="pin-pulse"/>
+            <path d="M0 0 C-16 -18 -26 -30 -26 -46 A26 26 0 0 1 26 -46 C26 -30 16 -18 0 0Z" fill="#c0603b"/>
+            <circle cy="-46" r="11" fill="#fbf7f0"/>
+            <circle cy="-46" r="4.5" fill="#2a1911"/>
+          </g>
+        </svg>
+        <div class="map-card"><div><b>Зерно и пар</b><span>ул. Примерная, 12 · вход со двора</span></div><a href="#" class="btn btn-dark">Маршрут</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <div><a href="#top" class="logo"><svg><use href="#i-logo"/></svg><span>Зерно <em>и</em> пар</span></a><p>Кофейня-пекарня со своей обжаркой. Варим кофе, печём хлеб и встречаем гостей с 7 утра.</p></div>
+      <div class="ft-col"><h4>Разделы</h4><a href="#menu">Меню</a><a href="#breakfast">Завтраки</a><a href="#beans">Зерно с собой</a><a href="#booking">Бронирование</a></div>
+      <div class="ft-col"><h4>Время</h4><span>Пн–Пт 7:00–22:00</span><span>Сб–Вс 8:00–23:00</span></div>
+      <div class="ft-col"><h4>Связь</h4><a href="tel:+79000000000">+7 (900) 000-00-00</a><a href="mailto:info@example.ru">info@example.ru</a><span>ул. Примерная, 12</span></div>
+    </div>
+    <div class="ft-big">Зерно и пар</div>
+    <div class="ft-bot"><span>© 2026 «Зерно и пар». Демо-сайт, бренд вымышленный.</span><a href="#">Политика конфиденциальности</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><svg><use href="#i-check"/></svg><span id="toastText">Добавлено в корзину</span></div>
+
+<script>
+(function(){
+  // header
+  var header=document.getElementById('header');
+  function onScroll(){header.classList.toggle('solid',window.scrollY>40)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // burger
+  var burger=document.getElementById('burger');
+  burger.addEventListener('click',function(){
+    var open=header.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded',open);
+    document.body.style.overflow=open?'hidden':'';
+  });
+  document.querySelectorAll('#nav a').forEach(function(a){
+    a.addEventListener('click',function(){header.classList.remove('menu-open');burger.setAttribute('aria-expanded',false);document.body.style.overflow=''});
+  });
+
+  // tabs
+  var tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.toggle('active',x===t);x.setAttribute('aria-selected',x===t)});
+      panels.forEach(function(p){p.classList.toggle('active',p.dataset.panel===t.dataset.tab)});
+    });
+  });
+
+  // toast
+  var toast=document.getElementById('toast'),tt=document.getElementById('toastText'),tmr;
+  function showToast(msg){tt.textContent=msg;toast.classList.add('show');clearTimeout(tmr);tmr=setTimeout(function(){toast.classList.remove('show')},2400)}
+
+  // add to cart
+  var cart=0;
+  document.querySelectorAll('.add').forEach(function(b){
+    b.addEventListener('click',function(){
+      cart++;
+      b.classList.add('added');b.textContent='Добавлено';
+      showToast('В корзине: '+cart+' '+plural(cart,['пачка','пачки','пачек']));
+      setTimeout(function(){b.classList.remove('added');b.textContent='В корзину'},1800);
+    });
+  });
+  function plural(n,f){var a=n%10,b=n%100;return (a===1&&b!==11)?f[0]:(a>=2&&a<=4&&(b<10||b>=20))?f[1]:f[2]}
+
+  // booking: date / time
+  var d=document.getElementById('f-date'),now=new Date();
+  function iso(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+  d.min=iso(now);var tm=new Date(now);tm.setDate(tm.getDate()+1);d.value=iso(tm);
+  var sel=document.getElementById('f-time');
+  for(var h=8;h<=21;h++){['00','30'].forEach(function(m){var o=document.createElement('option');o.textContent=h+':'+m;if(h===10&&m==='00')o.selected=true;sel.appendChild(o)})}
+
+  // guests
+  var g=2,out=document.getElementById('gOut');
+  function renderG(){out.textContent=g+' '+plural(g,['гость','гостя','гостей'])}
+  document.getElementById('gMinus').onclick=function(){if(g>1){g--;renderG()}};
+  document.getElementById('gPlus').onclick=function(){if(g<12){g++;renderG()}};
+
+  // phone mask
+  var ph=document.getElementById('f-phone');
+  ph.addEventListener('input',function(){
+    var v=ph.value.replace(/\D/g,'');if(v[0]==='8'||v[0]==='7')v=v.slice(1);v=v.slice(0,10);
+    var r='+7';if(v.length)r+=' ('+v.slice(0,3);if(v.length>=3)r+=') '+v.slice(3,6);if(v.length>=6)r+='-'+v.slice(6,8);if(v.length>=8)r+='-'+v.slice(8,10);
+    ph.value=v.length?r:'';
+  });
+
+  // consent + submit
+  var agree=document.getElementById('agree'),btn=document.getElementById('bookBtn'),form=document.getElementById('bookForm'),ok=document.getElementById('success');
+  agree.addEventListener('change',function(){btn.disabled=!agree.checked});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!agree.checked)return;
+    var name=document.getElementById('f-name');
+    var bad=null;
+    if(!name.value.trim())bad=name;
+    else if(ph.value.replace(/\D/g,'').length<11)bad=ph;
+    else if(!d.value)bad=d;
+    if(bad){bad.focus();bad.style.borderColor='var(--terra)';return}
+    ok.classList.add('show');
+    form.reset();agree.checked=false;btn.disabled=true;g=2;renderG();d.value=iso(tm);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Александр — сайты, магазины, вёрстка и инженерная разработка</title>
+  <meta name="description" content="Живое портфолио разработчика: 12 кликабельных демо-сайтов (услуги, интернет-магазины, каталоги, вёрстка по PSD), реальные проекты, услуги и цены.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="demos/fonts/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-text">
+          <strong id="brandName">Александр</strong>
+          <span>Веб · Код · Инженерия</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#demos">Демо-сайты</a>
+        <a href="#projects">Проекты</a>
+        <a href="#services">Услуги</a>
+        <a href="#process">Как работаю</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-sm btn-primary header-cta" href="#contact">Обсудить задачу</a>
+        <button class="icon-btn burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Живое портфолио · без картинок-заглушек</span>
+          <h1>Сайты, магазины и код,<br>которые можно <span>покликать</span> прямо сейчас</h1>
+          <p class="hero-lead">
+            12 готовых адаптивных демо под разные ниши, вёрстка по Figma/PSD, собственные веб-сервисы и инженерные задачи.
+            Чистый код, локальные шрифты и аккуратность по 152-ФЗ — без тяжёлых конструкторов и лишних плагинов.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-lg btn-accent" href="#demos">Смотреть 12 живых сайтов</a>
+            <a class="btn btn-lg btn-ghost-light" href="#services">Подобрать услугу</a>
+          </div>
+          <div class="hero-metrics" aria-label="Ключевые показатели">
+            <div class="metric">
+              <strong>12</strong>
+              <span>живых демо-сайтов</span>
+            </div>
+            <div class="metric">
+              <strong>3–7 дней</strong>
+              <span>срок запуска сайта</span>
+            </div>
+            <div class="metric">
+              <strong>90+</strong>
+              <span>цель PageSpeed</span>
+            </div>
+            <div class="metric">
+              <strong>152-ФЗ</strong>
+              <span>без внешних шрифтов</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="showcase-card showcase-back">
+            <img src="assets/previews/shop-cvety.webp" alt="" loading="eager">
+          </div>
+          <div class="showcase-card showcase-main">
+            <div class="showcase-bar">
+              <span></span><span></span><span></span>
+              <small>ava-center.demo</small>
+            </div>
+            <img src="assets/previews/ava-center.webp" alt="" loading="eager">
+          </div>
+          <div class="showcase-pill">
+            <span class="dot"></span>
+            ПК · Планшет · Телефон
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Каталог примеров</span>
+            <h2>Живые демо-сайты</h2>
+            <p class="section-sub">Откройте любой сайт во встроенном просмотрщике (ПК / планшет / телефон) или на весь экран. Внутри работают фильтры, калькуляторы и корзины.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filters" id="demoFilters" role="tablist" aria-label="Фильтр по нише">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">
+              Все <span class="count" data-count="all">12</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="services" role="tab" aria-selected="false">
+              Услуги и лендинги <span class="count" data-count="services">5</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="shops" role="tab" aria-selected="false">
+              Магазины <span class="count" data-count="shops">5</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="catalog" role="tab" aria-selected="false">
+              Визитки и каталоги <span class="count" data-count="catalog">2</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="psd" role="tab" aria-selected="false">
+              По макету <span class="count" data-count="psd">1</span>
+            </button>
+          </div>
+
+          <label class="search-box" aria-label="Поиск по нише">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="demoSearch" type="search" placeholder="Поиск: ремонт, цветы, стоматология" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="demo-grid" id="demoGrid" aria-live="polite"></div>
+
+        <div class="empty-state" id="demoEmpty" hidden>
+          <p>По вашему запросу ничего не найдено.</p>
+          <button class="btn btn-sm btn-outline" id="resetFiltersBtn" type="button">Сбросить фильтр</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Практический опыт</span>
+            <h2>Реальные софт- и веб-проекты</h2>
+            <p class="section-sub">Помимо клиентских лендингов и магазинов, создаю свои приложения, веб-сервисы и сложные интерактивные инструменты. Нажмите на скриншот, чтобы увеличить.</p>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Форматы работы</span>
+            <h2>Услуги и ориентиры по ценам</h2>
+            <p class="section-sub">Подходят и малому бизнесу, и дизайнерам/директологам на субподряд, и для инженерных расчётов. Точную цену и срок фиксирую до старта.</p>
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Прозрачность</span>
+            <h2>Как строится работа</h2>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step">
+            <span class="step-num">01</span>
+            <h3>Разбор задачи за 15 минут</h3>
+            <p>Смотрю текущий сайт, макет или идею. Задаю точечные вопросы, фиксирую объём, стоимость и реальный срок без скрытых доплат.</p>
+          </article>
+          <article class="process-step">
+            <span class="step-num">02</span>
+            <h3>Превью первого экрана</h3>
+            <p>До вёрстки всей страницы показываю первый экран вживую — чтобы вы заранее увидели стиль, типографику и подачу под ваш бизнес.</p>
+          </article>
+          <article class="process-step">
+            <span class="step-num">03</span>
+            <h3>Сборка и адаптив</h3>
+            <p>Верстаю под ПК, планшет и телефон, подключаю интерактив и формы, проверяю скорость, локальные шрифты и требования 152-ФЗ.</p>
+          </article>
+          <article class="process-step">
+            <span class="step-num">04</span>
+            <h3>Сдача и поддержка</h3>
+            <p>Помогаю с выкладкой на хостинг, передаю чистые файлы и инструкцию. Вношу правки в рамках ТЗ и остаюсь на связи после запуска.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <span class="section-kicker">Быстрый старт</span>
+            <h2>Обсудить задачу</h2>
+            <p class="section-sub">Выберите направление — ниже соберётся готовый черновик сообщения. Скопируйте его и отправьте в удобный канал или оформите безопасную сделку на Kwork.</p>
+
+            <div class="task-chips" id="taskChips" role="group" aria-label="Тип задачи"></div>
+
+            <div class="brief-box">
+              <div class="brief-head">
+                <label for="briefText">Готовый текст обращения</label>
+                <span class="brief-note" id="briefHint">Можно дополнить своими деталями</span>
+              </div>
+              <textarea id="briefText" rows="5"></textarea>
+              <div class="brief-actions">
+                <button class="btn btn-primary" id="copyBriefBtn" type="button">Скопировать текст обращения</button>
+                <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="contact-channels">
+            <h3>Куда написать</h3>
+            <p class="channels-note">Прямые каналы связи и проверенные площадки. Этот сайт ничего не собирает и не отправляет ваши данные.</p>
+            <div class="channel-list" id="channelList"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="footerName">Александр</span> · Живое портфолио разработчика. Демо-сайты являются образцами дизайна и вёрстки (названия и цены в них демонстрационные).</p>
+      <p class="footer-privacy">Без форм сбора ПДн · Без сторонних трекеров · Локальные шрифты</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Закрыть">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Предыдущий скриншот">&lsaquo;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Следующий скриншот">&rsaquo;</button>
+  </div>
+
+  <script src="js/contacts.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

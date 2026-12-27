@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PULSE — фитнес-клуб. Первая тренировка бесплатно</title>
+<meta name="description" content="Фитнес-клуб PULSE: тренажёрный зал 1 200 м², бокс, функциональный тренинг, йога, стретчинг и персональные тренировки. Первая тренировка — бесплатно.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --bg:#0b0c0d;
+  --bg2:#131517;
+  --bg3:#1b1e21;
+  --line:rgba(255,255,255,.09);
+  --line2:rgba(255,255,255,.16);
+  --text:#f4f5f2;
+  --muted:#9aa09a;
+  --lime:#c6ff3d;
+  --lime-d:#a8e01c;
+  --on-lime:#0b0c0d;
+  --radius:20px;
+  --head:"Unbounded",system-ui,sans-serif;
+  --body:"Manrope",system-ui,sans-serif;
+  --wrap:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+.h2{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:clamp(30px,4vw,56px);line-height:1.02;letter-spacing:-.02em}
+.h2 em{font-style:normal;color:var(--lime)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:22px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--lime);transform:skewX(-30deg)}
+.lead{color:var(--muted);font-size:17px;max-width:520px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:60px;padding:0 34px;border:0;border-radius:100px;cursor:pointer;font-family:var(--head);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;transition:transform .25s,background .25s,box-shadow .25s,color .25s}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn-lime{background:var(--lime);color:var(--on-lime);box-shadow:0 10px 40px -10px rgba(198,255,61,.55)}
+.btn-lime:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(198,255,61,.75)}
+.btn-lime:hover svg{transform:translateX(4px)}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+
+/* ===== Header ===== */
+.header{position:absolute;top:0;left:0;right:0;z-index:50;padding:26px 0}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;max-width:1440px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:900;font-size:24px;letter-spacing:.02em}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:var(--lime);display:grid;place-items:center;transform:skewX(-8deg)}
+.logo-mark svg{width:26px;height:26px;transform:skewX(8deg)}
+.nav{display:flex;gap:34px}
+.nav a{font-size:15px;font-weight:600;color:rgba(255,255,255,.78);transition:color .2s;position:relative}
+.nav a:hover{color:var(--lime)}
+.head-right{display:flex;align-items:center;gap:26px}
+.head-phone{font-weight:700;font-size:15px;white-space:nowrap}
+.head-right .btn{height:48px;padding:0 24px;font-size:12px}
+.burger{display:none;width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line2);background:rgba(11,12,13,.5);cursor:pointer;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:2px;background:var(--text);transition:.3s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:29px}
+.burger.open span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){top:23px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:40;background:rgba(11,12,13,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:100px 24px 40px;gap:8px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.mobile-menu.open{transform:none}
+.mobile-menu a{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:28px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{margin-top:24px;font-size:14px}
+.mobile-menu .mm-phone{margin-top:20px;font-weight:700;color:var(--lime)}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:920px;height:100vh;max-height:960px;overflow:hidden;display:flex;align-items:center;background:var(--bg)}
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:58%;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 55%;animation:heroZoom 14s ease-out forwards}
+@keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,12,13,.75) 0%,rgba(11,12,13,.1) 45%,rgba(11,12,13,0) 70%),linear-gradient(0deg,rgba(11,12,13,.65),transparent 40%)}
+.hero-stripe{position:absolute;top:0;bottom:0;left:calc(42% + 13.9% + 26px);width:14px;background:var(--lime);transform:skewX(13.6deg);transform-origin:top;opacity:.95;z-index:1}
+.hero-stripe.s2{left:calc(42% + 13.9% + 58px);width:4px;opacity:.5}
+.hero-bigword{position:absolute;left:-10px;bottom:-40px;font-family:var(--head);font-weight:900;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.06);letter-spacing:-.03em;pointer-events:none;user-select:none}
+.hero .wrap{position:relative;z-index:2;width:100%;max-width:1440px;padding-top:70px}
+.hero-content{max-width:700px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 10px;border-radius:100px;background:rgba(198,255,61,.1);border:1px solid rgba(198,255,61,.35);font-size:14px;font-weight:600;color:var(--lime);margin-bottom:30px}
+.hero-badge i{width:24px;height:24px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+.hero-badge i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--on-lime);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.5);opacity:.5}}
+.hero h1{font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:clamp(40px,5.4vw,80px);line-height:.95;letter-spacing:-.03em;margin-bottom:28px}
+.hero h1 .l{color:var(--lime);display:block}
+.hero h1 .free{display:block;font-size:.4em;line-height:1.15;letter-spacing:-.01em;margin-top:22px;font-weight:700;color:var(--text)}
+.hero h1 .free b{color:var(--on-lime);background:var(--lime);padding:0 .3em;display:inline-block;transform:skewX(-10deg);font-weight:800}
+.hero h1 .free b span{display:inline-block;transform:skewX(10deg)}
+.hero p{color:rgba(255,255,255,.72);font-size:18px;max-width:470px;margin-bottom:40px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:64px}
+.hero-stats{display:flex;gap:0;border-top:1px solid var(--line2);max-width:580px}
+.hero-stat{flex:1;padding:26px 24px 0 0}
+.hero-stat+.hero-stat{padding-left:28px;border-left:1px solid var(--line2)}
+.hero-stat b{display:block;white-space:nowrap;font-family:var(--head);font-weight:800;font-size:42px;line-height:1;letter-spacing:-.03em}
+.hero-stat b sup{font-size:.45em;color:var(--lime);margin-left:2px;vertical-align:top;position:relative;top:4px}
+.hero-stat span{display:block;margin-top:10px;color:var(--muted);font-size:14px;line-height:1.35}
+.hero-card{position:absolute;right:40px;bottom:64px;z-index:3;width:290px;padding:22px;border-radius:var(--radius);background:rgba(18,20,22,.72);backdrop-filter:blur(16px);border:1px solid var(--line2);display:flex;gap:16px;align-items:center}
+.hero-card .ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--lime);display:grid;place-items:center}
+.hero-card .ic svg{width:26px;height:26px}
+.hero-card b{font-family:var(--head);font-size:15px;display:block;line-height:1.25}
+.hero-card span{font-size:13px;color:var(--muted)}
+
+/* ===== Marquee ===== */
+.marquee-zone{position:relative;height:190px;overflow:hidden;margin-top:-50px;z-index:5}
+.marquee{position:absolute;left:-5%;width:110%;padding:22px 0;display:flex;overflow:hidden}
+.marquee.m1{top:50px;background:var(--lime);color:var(--on-lime);transform:rotate(-2.5deg);z-index:2}
+.marquee.m2{top:62px;background:var(--bg3);color:rgba(255,255,255,.55);transform:rotate(2deg)}
+.marquee-track{display:flex;flex:none;gap:0;animation:run 34s linear infinite;white-space:nowrap}
+.marquee.m2 .marquee-track{animation-direction:reverse;animation-duration:44s}
+.marquee-track span{display:inline-flex;align-items:center;font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:28px;letter-spacing:-.01em;padding:0 22px}
+.marquee-track span::after{content:"";width:22px;height:22px;margin-left:44px;background:currentColor;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== Directions ===== */
+.section{padding:110px 0}
+.dirs{padding-top:70px}
+.dir-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:300px;gap:20px}
+.dir{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;isolation:isolate}
+.dir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s;filter:grayscale(.35) brightness(.82)}
+.dir::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(11,12,13,.92) 0%,rgba(11,12,13,.25) 55%,rgba(11,12,13,.05) 100%)}
+.dir:hover img{transform:scale(1.06);filter:grayscale(0) brightness(.9)}
+.dir .num{position:absolute;top:24px;left:28px;font-family:var(--head);font-weight:700;font-size:13px;color:rgba(255,255,255,.6);letter-spacing:.1em}
+.dir .arrow{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);display:grid;place-items:center;transition:background .3s,transform .3s}
+.dir .arrow svg{width:20px;height:20px}
+.dir:hover .arrow{background:var(--lime);color:var(--on-lime);transform:rotate(-45deg)}
+.dir h3{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:24px;line-height:1.1;margin-bottom:10px}
+.dir p{color:rgba(255,255,255,.7);font-size:15px;max-width:380px}
+.dir .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.dir .tags span{font-size:12px;font-weight:700;padding:5px 12px;border-radius:100px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12)}
+.d1{grid-column:span 7;grid-row:span 2}
+.d1 h3{font-size:40px}
+.d2{grid-column:span 5}
+.d3{grid-column:span 5}
+.d4{grid-column:span 4}
+.d5{grid-column:span 4;background:var(--lime);color:var(--on-lime);border:0}
+.d5::before{display:none}
+.d5 .num{color:rgba(11,12,13,.55)}
+.d5 p{color:rgba(11,12,13,.72)}
+.d5 .arrow{background:rgba(11,12,13,.1)}
+.d5:hover .arrow{background:var(--on-lime);color:var(--lime)}
+.d5 .big-ic{position:absolute;top:40px;right:30px;width:150px;height:150px;opacity:.9}
+.d5 .tags span{background:rgba(11,12,13,.08);border-color:rgba(11,12,13,.15)}
+.d6{grid-column:span 4}
+.d1 img{object-position:50% 70%}
+.d3 img{object-position:50% 30%}
+.d4 img{object-position:50% 45%}
+.d6 img{object-position:60% 30%}
+
+/* ===== Schedule ===== */
+.schedule{background:var(--bg2);position:relative;clip-path:polygon(0 60px,100% 0,100% calc(100% - 60px),0 100%);padding:160px 0 130px}
+.sch-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:40px;flex-wrap:wrap}
+.days{display:flex;gap:6px;padding:6px;border-radius:100px;background:var(--bg);border:1px solid var(--line)}
+.day{border:0;background:transparent;cursor:pointer;width:64px;height:54px;border-radius:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transition:background .25s,color .25s}
+.day b{font-family:var(--head);font-size:14px;font-weight:700}
+.day small{font-size:11px;color:var(--muted);margin-top:3px;font-weight:600}
+.day:hover{background:var(--bg3)}
+.day.active{background:var(--lime);color:var(--on-lime)}
+.day.active small{color:rgba(11,12,13,.6)}
+.sch-filter{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;margin-bottom:18px;flex-wrap:wrap}
+.sch-legend{display:flex;gap:18px;flex-wrap:wrap}
+.sch-legend span{display:inline-flex;align-items:center;gap:8px}
+.lvl{display:inline-flex;gap:3px;align-items:flex-end}
+.lvl i{width:5px;border-radius:2px;background:var(--line2)}
+.lvl i:nth-child(1){height:8px}.lvl i:nth-child(2){height:12px}.lvl i:nth-child(3){height:16px}
+.lvl.l1 i:nth-child(1),.lvl.l2 i:nth-child(-n+2),.lvl.l3 i{background:var(--lime)}
+.sch-list{border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;background:var(--bg)}
+.sch-row{display:grid;grid-template-columns:150px 1.6fr 1fr 1.2fr 160px 150px;align-items:center;gap:20px;padding:20px 28px;border-bottom:1px solid var(--line);transition:background .2s}
+.sch-row:last-child{border-bottom:0}
+.sch-row:not(.sch-head):hover{background:var(--bg3)}
+.sch-head{padding:14px 28px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--bg2)}
+.sch-time{font-family:var(--head);font-weight:700;font-size:22px;letter-spacing:-.02em}
+.sch-time small{display:block;font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.sch-name{display:flex;align-items:center;gap:14px}
+.sch-name i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--bg3);border:1px solid var(--line);display:grid;place-items:center;color:var(--lime)}
+.sch-name i svg{width:22px;height:22px}
+.sch-name b{font-size:17px;font-weight:800;display:block;line-height:1.2}
+.sch-name span{font-size:13px;color:var(--muted)}
+.sch-cell{font-size:15px;font-weight:600}
+.sch-cell small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.sch-level{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.sch-book{justify-self:end;height:42px;padding:0 20px;border-radius:100px;border:1.5px solid var(--line2);background:transparent;cursor:pointer;font-weight:700;font-size:13px;transition:.2s;white-space:nowrap}
+.sch-book:hover{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.sch-book.full{opacity:.45;pointer-events:none}
+.sch-places{font-size:12px;color:var(--lime);font-weight:700}
+.sch-places.few{color:#ff9f43}
+
+/* ===== Trainers ===== */
+.tr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tr{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--bg2);border:1px solid var(--line);transition:transform .35s,border-color .35s}
+.tr:hover{transform:translateY(-6px);border-color:rgba(198,255,61,.4)}
+.tr-photo{position:relative;height:380px;overflow:hidden}
+.tr-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .6s}
+.tr:hover .tr-photo img{filter:grayscale(0);transform:scale(1.04)}
+.tr-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:var(--bg2);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.tr-exp{position:absolute;top:16px;left:16px;z-index:2;padding:7px 14px;border-radius:100px;background:var(--lime);color:var(--on-lime);font-family:var(--head);font-weight:700;font-size:12px}
+.tr-body{padding:4px 24px 26px}
+.tr-body h3{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:20px;line-height:1.15}
+.tr-role{color:var(--lime);font-weight:700;font-size:14px;margin:6px 0 16px}
+.tr-body ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.tr-body li{display:flex;gap:10px;font-size:14px;color:rgba(255,255,255,.75);line-height:1.4}
+.tr-body li::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;background:var(--lime);transform:skewX(-20deg)}
+.t1 img{object-position:84% 30%}
+.t2 img{object-position:50% 25%}
+.t3 img{object-position:50% 20%}
+.t4 img{object-position:40% 30%}
+
+/* ===== Pricing ===== */
+.pricing{position:relative;background:var(--bg2);clip-path:polygon(0 0,100% 60px,100% 100%,0 calc(100% - 60px));padding:160px 0 170px}
+.switch{display:inline-flex;align-items:center;padding:6px;border-radius:100px;background:var(--bg);border:1px solid var(--line);position:relative}
+.switch button{position:relative;z-index:2;border:0;background:transparent;cursor:pointer;height:50px;padding:0 26px;border-radius:100px;font-weight:700;font-size:15px;color:var(--muted);transition:color .3s;white-space:nowrap}
+.switch button.active{color:var(--on-lime)}
+.switch .knob{position:absolute;z-index:1;top:6px;bottom:6px;left:6px;border-radius:100px;background:var(--lime);transition:transform .35s cubic-bezier(.6,0,.2,1),width .35s}
+.switch-note{margin-top:12px;font-size:13px;color:var(--muted);text-align:right}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
+.price{position:relative;border-radius:var(--radius);padding:34px 28px 30px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.price:hover{transform:translateY(-6px);border-color:var(--line2)}
+.price h3{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:20px}
+.price .sub{color:var(--muted);font-size:14px;margin-top:6px;min-height:44px;line-height:1.45}
+.price .cost{margin:26px 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price .cost b{font-family:var(--head);font-weight:800;font-size:42px;letter-spacing:-.03em;line-height:1;transition:opacity .2s}
+.price .cost span{font-size:24px;font-family:var(--head);color:var(--muted);font-weight:700}
+.price .per{font-size:13px;color:var(--muted);min-height:20px}
+.price .per s{opacity:.7;margin-right:6px}
+.price ul{list-style:none;margin:26px 0 30px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;flex:1}
+.price li{display:flex;gap:10px;font-size:14px;line-height:1.4}
+.price li svg{flex:none;width:18px;height:18px;color:var(--lime);margin-top:1px}
+.price li.off{color:var(--muted)}
+.price li.off svg{color:var(--muted)}
+.price .btn{width:100%;height:54px;font-size:13px}
+.price.hit{background:var(--lime);color:var(--on-lime);border:0;transform:translateY(-14px);box-shadow:0 30px 80px -30px rgba(198,255,61,.5)}
+.price.hit:hover{transform:translateY(-20px)}
+.price.hit .sub,.price.hit .per,.price.hit .cost span{color:rgba(11,12,13,.62)}
+.price.hit ul{border-color:rgba(11,12,13,.15)}
+.price.hit li svg{color:var(--on-lime)}
+.price.hit .btn{background:var(--on-lime);color:var(--lime);box-shadow:none}
+.price.hit .btn:hover{transform:translateY(-2px)}
+.hit-badge{position:absolute;top:-14px;right:24px;padding:7px 16px;background:var(--on-lime);color:var(--lime);font-family:var(--head);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:100px;border:2px solid var(--lime)}
+.save{display:inline-block;margin-left:2px;padding:2px 8px;border-radius:6px;background:rgba(198,255,61,.14);color:var(--lime);font-weight:800;font-size:12px}
+.price.hit .save{background:var(--on-lime);color:var(--lime)}
+.price-foot{margin-top:40px;display:flex;gap:28px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.price-foot span{display:inline-flex;align-items:center;gap:8px}
+.price-foot svg{width:18px;height:18px;color:var(--lime)}
+
+/* ===== Results ===== */
+.res-grid{display:grid;grid-template-columns:420px 1fr;gap:20px}
+.res-big{border-radius:var(--radius);background:var(--lime);color:var(--on-lime);padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;min-height:540px}
+.res-big::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border:40px solid rgba(11,12,13,.07);border-radius:50%}
+.res-big .k{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.res-num{font-family:var(--head);font-weight:900;font-size:120px;line-height:.85;letter-spacing:-.05em;margin:20px 0 14px}
+.res-num small{font-size:.35em;letter-spacing:-.02em}
+.res-big p{font-size:16px;font-weight:600;max-width:300px;opacity:.8}
+.res-mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;position:relative;z-index:1}
+.res-mini div{padding-top:16px;border-top:1.5px solid rgba(11,12,13,.2)}
+.res-mini b{font-family:var(--head);font-weight:800;font-size:30px;display:block;line-height:1}
+.res-mini span{font-size:13px;font-weight:600;opacity:.7;line-height:1.3;display:block;margin-top:6px}
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rev{border-radius:var(--radius);background:var(--bg2);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column;gap:18px;transition:border-color .3s}
+.rev:hover{border-color:var(--line2)}
+.rev-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stars{display:flex;gap:3px;color:var(--lime)}
+.stars svg{width:16px;height:16px}
+.rev-tag{font-size:12px;font-weight:800;padding:6px 12px;border-radius:100px;background:rgba(198,255,61,.12);color:var(--lime);white-space:nowrap}
+.rev p{font-size:15px;color:rgba(255,255,255,.82);line-height:1.65;flex:1}
+.rev-who{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--line)}
+.ava{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:15px;background:var(--bg3);color:var(--lime);border:1.5px solid rgba(198,255,61,.35)}
+.rev-who b{display:block;font-size:15px}
+.rev-who span{font-size:13px;color:var(--muted)}
+
+/* ===== Form ===== */
+.trial-box{display:grid;grid-template-columns:1.05fr 1fr;border-radius:28px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);min-height:680px}
+.trial-photo{position:relative;overflow:hidden}
+.trial-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.trial-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,12,13,.85),rgba(11,12,13,.05) 55%)}
+.trial-photo .cap{position:absolute;left:36px;right:36px;bottom:36px;z-index:2}
+.trial-photo .free-tag{display:inline-block;font-family:var(--head);font-weight:900;font-size:64px;line-height:1;color:var(--on-lime);background:var(--lime);padding:6px 20px 10px;transform:skewX(-10deg) rotate(-3deg);margin-bottom:22px}
+.trial-photo .cap ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.trial-photo .cap li{display:flex;gap:12px;align-items:center;font-weight:600}
+.trial-photo .cap li svg{flex:none;width:22px;height:22px;color:var(--lime)}
+.trial-form{padding:56px 56px 50px;display:flex;flex-direction:column;justify-content:center}
+.trial-form .h2{font-size:clamp(28px,3vw,42px);margin-bottom:14px}
+.trial-form .lead{margin-bottom:30px;font-size:16px}
+.field{position:relative;margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.field input,.field select{width:100%;height:58px;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg);padding:0 20px;font-size:16px;font-weight:600;outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+.field select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23c6ff3d' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 20px center;padding-right:48px}
+.field select option{background:var(--bg2)}
+.field input::placeholder{color:#5f645f;font-weight:500}
+.field input:focus,.field select:focus{border-color:var(--lime);box-shadow:0 0 0 4px rgba(198,255,61,.12)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check{display:flex;gap:12px;align-items:flex-start;margin:10px 0 24px;cursor:pointer;font-size:14px;color:rgba(255,255,255,.75);line-height:1.45}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.check .box{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line2);background:var(--bg);display:grid;place-items:center;transition:.2s;margin-top:-1px}
+.check .box svg{width:14px;height:14px;opacity:0;color:var(--on-lime);transition:opacity .2s}
+.check input:checked+.box{background:var(--lime);border-color:var(--lime)}
+.check input:checked+.box svg{opacity:1}
+.check input:focus-visible+.box{box-shadow:0 0 0 4px rgba(198,255,61,.25)}
+.check a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.trial-form .btn{width:100%}
+.trial-form .btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.form-note{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center}
+.thanks{display:none;flex-direction:column;align-items:flex-start;gap:18px}
+.thanks .ok{width:76px;height:76px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--on-lime)}
+.thanks .ok svg{width:36px;height:36px}
+.thanks h3{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:32px;line-height:1.1}
+.thanks p{color:var(--muted)}
+.trial-form.sent form,.trial-form.sent .pre{display:none}
+.trial-form.sent .thanks{display:flex}
+
+/* ===== Contacts ===== */
+.contacts{padding:110px 0 0}
+.ct-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:20px}
+.ct-info{border-radius:var(--radius);background:var(--bg2);border:1px solid var(--line);padding:40px;display:flex;flex-direction:column;gap:28px}
+.ct-item{display:flex;gap:18px;align-items:flex-start}
+.ct-item i{flex:none;width:50px;height:50px;border-radius:14px;background:rgba(198,255,61,.1);border:1px solid rgba(198,255,61,.25);display:grid;place-items:center;color:var(--lime)}
+.ct-item i svg{width:22px;height:22px}
+.ct-item small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.ct-item b{font-size:19px;font-weight:800;line-height:1.35}
+.ct-item span{display:block;font-size:14px;color:var(--muted)}
+.ct-soc{display:flex;gap:10px;margin-top:auto}
+.ct-soc a{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;transition:.2s}
+.ct-soc a:hover{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.ct-soc svg{width:20px;height:20px}
+.map{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:460px;background:#121416}
+.map svg.mapbg{position:absolute;inset:0;width:100%;height:100%}
+.map-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-100% + 9px));display:flex;flex-direction:column;align-items:center}
+.map-pin .lbl{padding:12px 18px;border-radius:14px;background:var(--lime);color:var(--on-lime);font-family:var(--head);font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 14px 40px -10px rgba(198,255,61,.6)}
+.map-pin .lbl small{display:block;font-family:var(--body);font-weight:700;font-size:12px;opacity:.7}
+.map-pin .stem{width:3px;height:26px;background:var(--lime)}
+.map-pin .dot{width:18px;height:18px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 8px rgba(198,255,61,.2),0 0 0 18px rgba(198,255,61,.08)}
+.map-chip{position:absolute;left:20px;top:20px;padding:12px 16px;border-radius:14px;background:rgba(11,12,13,.8);backdrop-filter:blur(8px);border:1px solid var(--line2);font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center}
+.map-chip svg{width:18px;height:18px;color:var(--lime)}
+.footer{margin-top:90px;border-top:1px solid var(--line);padding:50px 0 40px;position:relative;overflow:hidden}
+.footer-big{font-family:var(--head);font-weight:900;font-size:clamp(80px,17vw,250px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(198,255,61,.22);text-align:center;margin-bottom:46px;user-select:none}
+.foot-row{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.foot-row nav{display:flex;gap:26px;flex-wrap:wrap}
+.foot-row a:hover{color:var(--lime)}
+
+/* ===== Responsive ===== */
+@media (max-width:1200px){
+  .nav{gap:22px}
+  .head-phone{display:none}
+  .hero-card{display:none}
+  .sch-row{grid-template-columns:120px 1.6fr 1fr 1.2fr 140px}
+  .sch-row > :nth-child(6){display:none}
+  .tr-grid{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:repeat(2,1fr);row-gap:34px}
+  .price.hit{transform:none}.price.hit:hover{transform:translateY(-6px)}
+  .res-grid{grid-template-columns:1fr}
+  .res-big{min-height:0}
+}
+@media (max-width:1024px){
+  .wrap{padding:0 28px}
+  .nav,.head-right .btn{display:none}
+  .burger{display:block}
+  .hero{height:auto;max-height:none;min-height:0;padding:150px 0 120px;align-items:flex-start}
+  .hero-photo{width:100%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .hero-photo::after{background:linear-gradient(0deg,rgba(11,12,13,1) 8%,rgba(11,12,13,.7) 50%,rgba(11,12,13,.45) 100%)}
+  .hero-stripe{display:none}
+  .dir-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:300px}
+  .d1{grid-column:span 2;grid-row:span 1;height:auto}
+  .d1 h3{font-size:30px}
+  .d2,.d3,.d4,.d5,.d6{grid-column:span 1}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .sch-head{display:none !important}
+  .sch-row{grid-template-columns:96px 1fr auto;grid-template-areas:"t n b" "t m b";row-gap:10px;padding:18px 22px}
+  .sch-row .sch-time{grid-area:t}
+  .sch-row .sch-name{grid-area:n}
+  .sch-row .sch-meta{grid-area:m}
+  .sch-row .sch-book{grid-area:b}
+  .sch-row > .sch-cell,.sch-row > .sch-level{display:none}
+  .sch-meta{display:flex !important;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:600;align-items:center}
+  .trial-box{grid-template-columns:1fr}
+  .trial-photo{min-height:380px}
+  .ct-grid{grid-template-columns:1fr}
+}
+.sch-meta{display:none}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .header{padding:16px 0}
+  .logo{font-size:20px}.logo-mark{width:36px;height:36px}
+  .hero{padding:120px 0 100px}
+  .hero-bigword{font-size:140px;bottom:20px}
+  .hero h1{font-size:40px}
+  .hero p{font-size:16px}
+  .hero-actions{margin-bottom:44px}
+  .hero-actions .btn{width:100%}
+  .hero-stat{padding:20px 10px 0 0}
+  .hero-stat+.hero-stat{padding-left:12px}
+  .hero-stat b{font-size:28px}
+  .hero-stat span{font-size:12px}
+  .marquee-zone{height:150px;margin-top:-40px}
+  .marquee{padding:16px 0}
+  .marquee.m1{top:40px}.marquee.m2{top:50px}
+  .marquee-track span{font-size:20px;padding:0 14px}
+  .marquee-track span::after{width:16px;height:16px;margin-left:28px}
+  .section{padding:80px 0}
+  .dirs{padding-top:50px}
+  .sec-head{margin-bottom:36px}
+  .dir-grid{grid-template-columns:1fr;grid-auto-rows:auto}
+  .dir{min-height:300px}
+  .d1,.d2,.d3,.d4,.d5,.d6{grid-column:span 1}
+  .d1{min-height:400px}
+  .d5 .big-ic{width:110px;height:110px;top:30px}
+  .schedule{padding:120px 0;clip-path:polygon(0 30px,100% 0,100% calc(100% - 30px),0 100%)}
+  .days{width:100%;justify-content:space-between;gap:2px;padding:4px}
+  .day{width:auto;flex:1;height:50px}
+  .day b{font-size:12px}.day small{font-size:10px}
+  .sch-row{grid-template-columns:70px 1fr;grid-template-areas:"t n" "t m" "t b";padding:18px 16px;column-gap:14px}
+  .sch-time{font-size:18px}
+  .sch-name i{display:none}
+  .sch-name b{font-size:16px}
+  .sch-book{justify-self:start;height:38px;font-size:12px}
+  .tr-grid{grid-template-columns:1fr}
+  .tr-photo{height:360px}
+  .pricing{padding:110px 0;clip-path:polygon(0 0,100% 30px,100% 100%,0 calc(100% - 30px))}
+  .switch{width:100%}
+  .switch button{flex:1;padding:0 10px;font-size:14px}
+  .switch-note{text-align:left}
+  .price-grid{grid-template-columns:1fr;row-gap:24px}
+  .price .sub{min-height:0}
+  .res-big{padding:32px 26px}
+  .res-num{font-size:92px}
+  .rev-grid{grid-template-columns:1fr}
+  .rev{padding:24px}
+  .trial-photo{min-height:340px}
+  .trial-photo .cap{left:22px;right:22px;bottom:24px}
+  .trial-photo .free-tag{font-size:40px}
+  .trial-form{padding:36px 22px 32px}
+  .trial-form .btn{padding:0 18px;font-size:12px;gap:8px}
+  .f-row{grid-template-columns:1fr;gap:0}
+  .ct-info{padding:28px 22px}
+  .ct-item b{font-size:17px}
+  .map{min-height:340px}
+  .foot-row{flex-direction:column;align-items:flex-start;gap:18px}
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="wrap">
+    <a href="#hero" class="logo" aria-label="PULSE">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0c0d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-8 1.5 2H22"/></svg></span>
+      PULSE
+    </a>
+    <nav class="nav">
+      <a href="#directions">Направления</a>
+      <a href="#schedule">Расписание</a>
+      <a href="#trainers">Тренеры</a>
+      <a href="#prices">Абонементы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="head-right">
+      <a href="tel:+79000000000" class="head-phone">+7 (900) 000-00-00</a>
+      <a href="#trial" class="btn btn-lime">Записаться</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#directions">Направления</a>
+  <a href="#schedule">Расписание</a>
+  <a href="#trainers">Тренеры</a>
+  <a href="#prices">Абонементы</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#contacts">Контакты</a>
+  <a href="#trial" class="btn btn-lime">Записаться бесплатно</a>
+  <a href="tel:+79000000000" class="mm-phone">+7 (900) 000-00-00</a>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="hero" data-shot>
+  <div class="hero-photo"><img src="img/hero.jpg" alt="Становая тяга со штангой в зале PULSE"></div>
+  <div class="hero-stripe"></div><div class="hero-stripe s2"></div>
+  <div class="hero-bigword">PULSE</div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="hero-badge"><i></i>Открыто 24/7 · без выходных</div>
+      <h1>Тренируйся <span class="l">сильнее</span>
+        <span class="free">Первая тренировка — <b><span>бесплатно</span></b></span>
+      </h1>
+      <p>Зал на 1 200 м², 18 тренеров и 12 направлений — от бокса до йоги. Составим план под вашу цель уже на первом занятии.</p>
+      <div class="hero-actions">
+        <a href="#trial" class="btn btn-lime">Записаться <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#prices" class="btn btn-ghost">Абонементы</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>1 200<sup>м²</sup></b><span>площадь<br>зала</span></div>
+        <div class="hero-stat"><b>18</b><span>сертифицированных<br>тренеров</span></div>
+        <div class="hero-stat"><b>12</b><span>направлений<br>тренировок</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0c0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg></div>
+    <div><b>Сейчас в зале 34 человека</b><span>Свободно: тренажёры, ринг</span></div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-zone" aria-hidden="true">
+  <div class="marquee m2"><div class="marquee-track" id="mq2"></div></div>
+  <div class="marquee m1"><div class="marquee-track" id="mq1"></div></div>
+</div>
+
+<!-- Directions -->
+<section class="section dirs" id="directions" data-shot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Направления</div>
+        <h2 class="h2">Выбери свой <em>темп</em></h2>
+      </div>
+      <p class="lead">Шесть основных направлений и десятки групповых программ. Можно сочетать в одном абонементе — без доплат.</p>
+    </div>
+    <div class="dir-grid">
+      <a href="#schedule" class="dir d1">
+        <img src="img/zal.jpg" alt="Тренажёрный зал PULSE">
+        <span class="num">01</span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Тренажёрный зал</h3>
+        <p>140 единиц оборудования Hammer-класса, 6 силовых рам, гантели до 60 кг и отдельная кардиозона с видом на город.</p>
+        <div class="tags"><span>1 200 м²</span><span>24/7</span><span>Вводный инструктаж</span></div>
+      </a>
+      <a href="#schedule" class="dir d2">
+        <img src="img/kanaty.jpg" alt="Функциональный тренинг с канатами">
+        <span class="num">02</span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Функциональный тренинг</h3>
+        <p>Канаты, боксы, гири — выносливость и сила за 50 минут.</p>
+      </a>
+      <a href="#schedule" class="dir d3">
+        <img src="img/boks.jpg" alt="Тренировка по боксу">
+        <span class="num">03</span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Бокс</h3>
+        <p>Ринг, мешки, работа на лапах. Группы с нуля и спаринги.</p>
+      </a>
+      <a href="#schedule" class="dir d4">
+        <img src="img/joga.jpg" alt="Групповое занятие йогой">
+        <span class="num">04</span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Йога</h3>
+        <p>Хатха и йога-флоу в тихом зале.</p>
+      </a>
+      <a href="#schedule" class="dir d5">
+        <svg class="big-ic" viewBox="0 0 120 120" fill="none" stroke="#0b0c0d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="78" cy="22" r="10"/><path d="M14 98h92"/><path d="M70 36 52 62l-30 8"/><path d="M52 62l22 14 26-6"/><path d="M70 36l12 18 22-4"/></svg>
+        <span class="num">05</span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Стретчинг</h3>
+        <p>Гибкость, осанка и шпагат — мягко и без травм.</p>
+      </a>
+      <a href="#trainers" class="dir d6">
+        <img src="img/shtanga.jpg" alt="Персональная тренировка со штангой">
+        <span class="num">06</span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Персональные</h3>
+        <p>Один на один с тренером: техника, план и контроль.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Schedule -->
+<section class="schedule" id="schedule" data-shot>
+  <div class="wrap">
+    <div class="sch-top">
+      <div>
+        <div class="kicker">Расписание</div>
+        <h2 class="h2">Групповые <em>занятия</em></h2>
+      </div>
+      <div class="days" id="days" role="tablist"></div>
+    </div>
+    <div class="sch-filter">
+      <div class="sch-legend">
+        <span><span class="lvl l1"><i></i><i></i><i></i></span>Новичок</span>
+        <span><span class="lvl l2"><i></i><i></i><i></i></span>Средний</span>
+        <span><span class="lvl l3"><i></i><i></i><i></i></span>Продвинутый</span>
+      </div>
+    </div>
+    <div class="sch-list" id="schList"></div>
+  </div>
+</section>
+
+<!-- Trainers -->
+<section class="section" id="trainers" data-shot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Команда</div>
+        <h2 class="h2">Тренеры, <em>которые ведут</em><br>к результату</h2>
+      </div>
+      <p class="lead">Каждый тренер — с профильным образованием и международной сертификацией. Раз в квартал — обязательное повышение квалификации.</p>
+    </div>
+    <div class="tr-grid">
+      <article class="tr t1">
+        <div class="tr-photo"><span class="tr-exp">12 лет стажа</span><img src="img/trener.jpg" alt="Тренер Артём Волков"></div>
+        <div class="tr-body">
+          <h3>Артём Волков</h3>
+          <div class="tr-role">Силовой тренинг, пауэрлифтинг</div>
+          <ul><li>Мастер спорта по пауэрлифтингу</li><li>Сертификат NASM-CPT</li><li>Восстановление после травм</li></ul>
+        </div>
+      </article>
+      <article class="tr t2">
+        <div class="tr-photo"><span class="tr-exp">8 лет стажа</span><img src="img/trener2.jpg" alt="Тренер Денис Морозов"></div>
+        <div class="tr-body">
+          <h3>Денис Морозов</h3>
+          <div class="tr-role">Функциональный тренинг</div>
+          <ul><li>КМС по лёгкой атлетике</li><li>CrossFit Level 2 Trainer</li><li>Подготовка к забегам</li></ul>
+        </div>
+      </article>
+      <article class="tr t3">
+        <div class="tr-photo"><span class="tr-exp">10 лет стажа</span><img src="img/trener3.jpg" alt="Тренер Алина Соколова"></div>
+        <div class="tr-body">
+          <h3>Алина Соколова</h3>
+          <div class="tr-role">Йога, стретчинг, пилатес</div>
+          <ul><li>Сертификат Yoga Alliance RYT-500</li><li>Диплом РГУФК</li><li>Коррекция осанки</li></ul>
+        </div>
+      </article>
+      <article class="tr t4">
+        <div class="tr-photo"><span class="tr-exp">9 лет стажа</span><img src="img/boks.jpg" alt="Тренер Виктория Ланская"></div>
+        <div class="tr-body">
+          <h3>Виктория Ланская</h3>
+          <div class="tr-role">Бокс, кикбоксинг</div>
+          <ul><li>Мастер спорта по боксу</li><li>Призёр чемпионата России</li><li>Женский бокс с нуля</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="prices" data-shot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Абонементы</div>
+        <h2 class="h2">Честные <em>цены</em></h2>
+      </div>
+      <div>
+        <div class="switch" id="switch">
+          <span class="knob" id="knob"></span>
+          <button class="active" data-mode="day">Дневной · до 17:00</button>
+          <button data-mode="full">Безлимит 24/7</button>
+        </div>
+        <div class="switch-note" id="switchNote">Посещение с 7:00 до 17:00 в будни, в выходные — весь день</div>
+      </div>
+    </div>
+    <div class="price-grid" id="priceGrid">
+      <div class="price">
+        <h3>Разовое</h3>
+        <div class="sub">Попробовать зал или прийти с другом</div>
+        <div class="cost"><b data-day="700" data-full="1 000">700</b><span>₽</span></div>
+        <div class="per">за одно посещение</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Тренажёрный зал</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Раздевалка и душ</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg>Групповые занятия</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg>Заморозка</li>
+        </ul>
+        <a href="#trial" class="btn btn-ghost">Купить</a>
+      </div>
+      <div class="price">
+        <h3>Месяц</h3>
+        <div class="sub">Чтобы войти в ритм и выработать привычку</div>
+        <div class="cost"><b data-day="3 400" data-full="4 900">3 400</b><span>₽</span></div>
+        <div class="per">30 дней с первого визита</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Зал и все групповые</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Вводная тренировка</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Фитнес-тестирование</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg>Заморозка</li>
+        </ul>
+        <a href="#trial" class="btn btn-ghost">Купить</a>
+      </div>
+      <div class="price hit">
+        <span class="hit-badge">Хит</span>
+        <h3>Полгода</h3>
+        <div class="sub">Оптимально для заметного результата</div>
+        <div class="cost"><b data-day="14 900" data-full="21 900">14 900</b><span>₽</span></div>
+        <div class="per"><span data-day="≈ 2 483 ₽ в месяц" data-full="≈ 3 650 ₽ в месяц">≈ 2 483 ₽ в месяц</span> <span class="save">−27%</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Зал и все групповые</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>2 персональные тренировки</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Заморозка 30 дней</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>5 гостевых визитов</li>
+        </ul>
+        <a href="#trial" class="btn">Выбрать</a>
+      </div>
+      <div class="price">
+        <h3>Год</h3>
+        <div class="sub">Максимальная выгода для тех, кто всерьёз</div>
+        <div class="cost"><b data-day="24 900" data-full="34 900">24 900</b><span>₽</span></div>
+        <div class="per"><span data-day="≈ 2 075 ₽ в месяц" data-full="≈ 2 908 ₽ в месяц">≈ 2 075 ₽ в месяц</span> <span class="save">−39%</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Всё из «Полгода»</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>5 персональных тренировок</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Заморозка 60 дней</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Полотенце и шкафчик</li>
+        </ul>
+        <a href="#trial" class="btn btn-ghost">Купить</a>
+      </div>
+    </div>
+    <div class="price-foot">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Оплата картой, СБП или в рассрочку</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Без автопродления и скрытых платежей</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></svg>Возврат за неиспользованные дни</span>
+    </div>
+  </div>
+</section>
+
+<!-- Results / reviews -->
+<section class="section" id="reviews" data-shot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Результаты</div>
+        <h2 class="h2">Говорят <em>цифры</em><br>и клиенты</h2>
+      </div>
+      <p class="lead">Средние показатели клиентов, которые занимались с тренером 3 месяца и больше. Отзывы — с наших карт Яндекса и 2ГИС.</p>
+    </div>
+    <div class="res-grid">
+      <div class="res-big">
+        <div>
+          <div class="k">Средний результат за 3 месяца</div>
+          <div class="res-num">−7<small>кг</small></div>
+          <p>Минус семь килограммов жира при сохранении мышечной массы — по замерам на InBody.</p>
+        </div>
+        <div class="res-mini">
+          <div><b>+38%</b><span>рост силовых показателей</span></div>
+          <div><b>4,9</b><span>средняя оценка из 1 200+ отзывов</span></div>
+          <div><b>82%</b><span>продлевают абонемент</span></div>
+          <div><b>3 400</b><span>активных клиентов</span></div>
+        </div>
+      </div>
+      <div class="rev-grid">
+        <div class="rev">
+          <div class="rev-top"><div class="stars"></div><span class="rev-tag">−12 кг за 4 месяца</span></div>
+          <p>Пришла на бесплатную тренировку «просто посмотреть» и осталась. Артём собрал программу под мою спину, через четыре месяца — минус 12 кг и никакой боли по утрам.</p>
+          <div class="rev-who"><div class="ava">МК</div><div><b>Марина К.</b><span>Тренажёрный зал, 8 месяцев</span></div></div>
+        </div>
+        <div class="rev">
+          <div class="rev-top"><div class="stars"></div><span class="rev-tag">Первый турнир</span></div>
+          <p>Начинал бокс в 34 года с нуля. Виктория ставит технику очень внимательно, без «мясорубки». Через год вышел на любительский турнир — и выиграл бой.</p>
+          <div class="rev-who"><div class="ava">ДС</div><div><b>Дмитрий С.</b><span>Бокс, 1 год</span></div></div>
+        </div>
+        <div class="rev">
+          <div class="rev-top"><div class="stars"></div><span class="rev-tag">Шпагат за полгода</span></div>
+          <p>Утренний стретчинг у Алины — лучшее начало дня. Зал светлый, коврики и ролики всегда чистые. Села на продольный шпагат, о котором мечтала со школы.</p>
+          <div class="rev-who"><div class="ava">ЕП</div><div><b>Елена П.</b><span>Стретчинг и йога, 7 месяцев</span></div></div>
+        </div>
+        <div class="rev">
+          <div class="rev-top"><div class="stars"></div><span class="rev-tag">Присед 140 кг</span></div>
+          <p>Удобно, что открыто круглосуточно — тренируюсь после ночных смен. Оборудование топовое, очередей к стойкам нет. С Денисом подняли присед со 100 до 140.</p>
+          <div class="rev-who"><div class="ava">АН</div><div><b>Алексей Н.</b><span>Функциональный тренинг, 1,5 года</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trial form -->
+<section class="section" id="trial" data-shot style="padding-top:20px">
+  <div class="wrap">
+    <div class="trial-box">
+      <div class="trial-photo">
+        <img src="img/kanaty.jpg" alt="Тренировка с канатами в PULSE">
+        <div class="cap">
+          <div class="free-tag">0 ₽</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>60 минут с тренером один на один</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Замер состава тела на InBody</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Персональный план на первый месяц</li>
+          </ul>
+        </div>
+      </div>
+      <div class="trial-form" id="trialForm">
+        <div class="pre">
+          <div class="kicker">Пробная тренировка</div>
+          <h2 class="h2">Первая — <em>бесплатно</em></h2>
+          <p class="lead">Оставьте заявку — администратор перезвонит, подберёт удобное время и тренера.</p>
+        </div>
+        <form id="form" novalidate>
+          <div class="f-row">
+            <div class="field"><label for="fName">Имя</label><input id="fName" type="text" placeholder="Как к вам обращаться" required></div>
+            <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" placeholder="+7 (___) ___-__-__" required></div>
+          </div>
+          <div class="field">
+            <label for="fDir">Направление</label>
+            <select id="fDir">
+              <option>Тренажёрный зал</option>
+              <option>Функциональный тренинг</option>
+              <option>Бокс</option>
+              <option>Йога</option>
+              <option>Стретчинг</option>
+              <option>Персональная тренировка</option>
+              <option>Пока не знаю — помогите выбрать</option>
+            </select>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="fAgree">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+            <span>Я согласен(-на) на обработку персональных данных в соответствии с <a href="#">политикой конфиденциальности</a></span>
+          </label>
+          <button type="submit" class="btn btn-lime" id="fSubmit" disabled>Записаться бесплатно <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <div class="form-note">Без обязательств купить абонемент</div>
+        </form>
+        <div class="thanks">
+          <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+          <h3>Заявка принята</h3>
+          <p>Спасибо! Мы перезвоним в течение 15 минут.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contacts -->
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Контакты</div>
+        <h2 class="h2">Приходи <em>тренироваться</em></h2>
+      </div>
+      <p class="lead">Две минуты пешком от метро, бесплатная парковка на 60 мест для клиентов клуба.</p>
+    </div>
+    <div class="ct-grid">
+      <div class="ct-info">
+        <div class="ct-item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div><small>Адрес</small><b>Москва, ул. Примерная, 12</b><span>ТЦ «Квартал», 3 этаж</span></div></div>
+        <div class="ct-item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><div><small>Телефон</small><b><a href="tel:+79000000000">+7 (900) 000-00-00</a></b><span>Ресепшн отвечает круглосуточно</span></div></div>
+        <div class="ct-item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><div><small>E-mail</small><b><a href="mailto:info@example.ru">info@example.ru</a></b></div></div>
+        <div class="ct-item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><small>Режим работы</small><b>Зал — 24/7</b><span>Групповые занятия: 7:00 – 22:00</span></div></div>
+        <div class="ct-soc">
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg></a>
+          <a href="#" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c1 6 4.5 10 9 10v-4c2 0 3.5 2 4.5 4H20c-1-3-3-5-4.5-5.5C17 10 19 8 19.5 7H16c-.7 2-2 3.5-4 4V7h-3v6c-1.5-.5-3-3-3.5-6z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+        </div>
+      </div>
+      <div class="map">
+        <svg class="mapbg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="800" height="500" fill="#121416"/>
+          <g fill="#181b1e">
+            <rect x="20" y="20" width="160" height="110" rx="6"/><rect x="210" y="20" width="175" height="110" rx="6"/><rect x="440" y="20" width="120" height="110" rx="6"/><rect x="590" y="20" width="190" height="110" rx="6"/>
+            <rect x="20" y="170" width="110" height="140" rx="6"/><rect x="160" y="170" width="225" height="140" rx="6"/><rect x="590" y="170" width="190" height="140" rx="6"/>
+            <rect x="20" y="350" width="230" height="130" rx="6"/><rect x="280" y="350" width="140" height="130" rx="6"/><rect x="450" y="350" width="150" height="130" rx="6"/><rect x="630" y="350" width="150" height="130" rx="6"/>
+          </g>
+          <rect x="440" y="170" width="120" height="140" rx="6" fill="#1f2a12"/>
+          <path d="M0 150h800M0 330h800M195 0v500M400 0v500M575 0v500" stroke="#23272b" stroke-width="16"/>
+          <path d="M-20 470 C200 380 300 420 420 260 S700 120 820 60" stroke="#2a2f34" stroke-width="22" fill="none"/>
+          <path d="M260 440 L260 330 L400 330 L400 262" stroke="#c6ff3d" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" fill="none" opacity=".8"/>
+          <circle cx="260" cy="440" r="11" fill="#0b0c0d" stroke="#c6ff3d" stroke-width="3"/>
+          <text x="280" y="446" fill="#9aa09a" font-family="Manrope" font-size="15" font-weight="700">Метро · 2 мин</text>
+          <text x="465" y="300" fill="#4d5a35" font-family="Manrope" font-size="13" font-weight="700">ПАРК</text>
+        </svg>
+        <div class="map-pin"><div class="lbl">PULSE<small>ул. Примерная, 12</small></div><div class="stem"></div><div class="dot"></div></div>
+        <div class="map-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M9 15V7h4a2.5 2.5 0 0 1 0 5H9"/></svg>Бесплатная парковка · 60 мест</div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-big">PULSE</div>
+      <div class="foot-row">
+        <div>© 2026 Фитнес-клуб PULSE. Все права защищены.</div>
+        <nav><a href="#">Политика конфиденциальности</a><a href="#">Правила клуба</a><a href="#">Публичная оферта</a></nav>
+        <div>Имеются противопоказания, проконсультируйтесь с врачом</div>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<script>
+(function(){
+  /* Burger */
+  var burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');burger.classList.remove('open');document.body.style.overflow=''})});
+
+  /* Marquee */
+  var w1=['Тренажёрный зал','Бокс','Функциональный тренинг','Йога','Стретчинг','Персональные тренировки','Кроссфит','Пилатес'];
+  var w2=['Сила','Выносливость','Гибкость','Скорость','Дисциплина','Энергия','Баланс','Результат'];
+  function fill(id,arr){var h=arr.map(function(t){return '<span>'+t+'</span>'}).join('');document.getElementById(id).innerHTML=h+h+h+h}
+  fill('mq1',w1);fill('mq2',w2);
+
+  /* Schedule */
+  var ic={
+    func:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v6a5 5 0 0 1-5 5H9a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3h4"/><path d="M8 18v3h8v-3"/></svg>',
+    yoga:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M5 11l7 2 7-2M7 20l5-6 5 6"/></svg>',
+    str:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="2"/><path d="M3 20h18M14 8l-4 6-6 2M10 14l5 3 5-1"/></svg>',
+    gym:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/></svg>',
+    cycle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M9 4h3"/></svg>'
+  };
+  var T={vol:'Артём Волков',mor:'Денис Морозов',sok:'Алина Соколова',lan:'Виктория Ланская',ign:'Игорь Белов',kir:'Ксения Ким'};
+  var H={a:'Зал «Арена»',b:'Ринг',c:'Зал «Дзен»',d:'Сайкл-студия',e:'Силовая зона'};
+  function L(t,n,k,h,tr,l,dur,p){return {t:t,n:n,k:k,h:h,tr:tr,l:l,d:dur,p:p}}
+  var S=[
+    [L('07:00','Утренний стретчинг','str','c','sok',1,50,8),L('09:00','Функциональный','func','a','mor',2,55,3),L('12:00','Силовая техника','gym','e','vol',1,60,6),L('18:30','Бокс: техника','box','b','lan',1,60,4),L('19:30','Кроссфит WOD','func','a','mor',3,60,0),L('20:30','Хатха-йога','yoga','c','sok',1,75,9)],
+    [L('07:30','Сайкл','cycle','d','kir',2,45,5),L('10:00','Йога-флоу','yoga','c','sok',2,60,7),L('18:00','Пауэрлифтинг','gym','e','vol',3,90,2),L('19:00','Бокс: спарринги','box','b','lan',3,60,6),L('20:00','Стретчинг','str','c','kir',1,50,11)],
+    [L('07:00','Функциональный','func','a','mor',2,55,4),L('09:30','Пилатес','str','c','kir',1,55,8),L('12:30','Силовая техника','gym','e','vol',1,60,5),L('18:30','Бокс для женщин','box','b','lan',1,60,2),L('19:30','Сайкл','cycle','d','kir',2,45,0),L('20:30','Йога-нидра','yoga','c','sok',1,60,10)],
+    [L('07:30','Утренний стретчинг','str','c','sok',1,50,9),L('10:00','Кроссфит WOD','func','a','mor',3,60,3),L('18:00','Становая и присед','gym','e','vol',2,75,4),L('19:00','Бокс: техника','box','b','lan',1,60,7),L('20:00','Хатха-йога','yoga','c','sok',1,75,6)],
+    [L('07:00','Сайкл','cycle','d','kir',2,45,6),L('09:00','Функциональный','func','a','mor',2,55,5),L('18:00','Бокс: спарринги','box','b','lan',3,60,3),L('19:00','Табата','func','a','ign',3,45,1),L('20:00','Стретчинг','str','c','kir',1,50,12)],
+    [L('10:00','Йога-флоу','yoga','c','sok',2,60,4),L('11:00','Кроссфит WOD','func','a','mor',3,60,2),L('12:30','Бокс для всех','box','b','lan',1,75,6),L('14:00','Силовая техника','gym','e','ign',1,60,8)],
+    [L('10:00','Хатха-йога','yoga','c','sok',1,75,10),L('11:30','Функциональный','func','a','ign',2,55,7),L('13:00','Стретчинг','str','c','kir',1,50,9)]
+  ];
+  var dn=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  var lvlN=['','Новичок','Средний','Продвинутый'];
+  var daysEl=document.getElementById('days'),list=document.getElementById('schList');
+  // даты текущей недели
+  var now=new Date(),wd=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-wd);
+  dn.forEach(function(d,i){
+    var dt=new Date(mon);dt.setDate(mon.getDate()+i);
+    var b=document.createElement('button');b.className='day';b.setAttribute('role','tab');
+    b.innerHTML='<b>'+d+'</b><small>'+String(dt.getDate()).padStart(2,'0')+'.'+String(dt.getMonth()+1).padStart(2,'0')+'</small>';
+    b.addEventListener('click',function(){render(i)});daysEl.appendChild(b);
+  });
+  function lv(l){return '<span class="lvl l'+l+'"><i></i><i></i><i></i></span>'}
+  function end(t,d){var p=t.split(':'),m=+p[0]*60+ +p[1]+d;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+  function render(i){
+    [].forEach.call(daysEl.children,function(b,j){b.classList.toggle('active',j===i);b.setAttribute('aria-selected',j===i)});
+    var h='<div class="sch-row sch-head"><div>Время</div><div>Занятие</div><div>Зал</div><div>Тренер</div><div>Уровень</div><div></div></div>';
+    S[i].forEach(function(c){
+      var pl=c.p===0?'<span class="sch-places few">Мест нет</span>':c.p<=3?'<span class="sch-places few">Осталось '+c.p+'</span>':'<span class="sch-places">Свободно '+c.p+'</span>';
+      h+='<div class="sch-row">'+
+        '<div class="sch-time">'+c.t+'<small>до '+end(c.t,c.d)+'</small></div>'+
+        '<div class="sch-name"><i>'+ic[c.k]+'</i><div><b>'+c.n+'</b><span>'+c.d+' мин · '+pl+'</span></div></div>'+
+        '<div class="sch-cell">'+H[c.h]+'</div>'+
+        '<div class="sch-cell">'+T[c.tr]+'<small>тренер</small></div>'+
+        '<div class="sch-level">'+lv(c.l)+lvlN[c.l]+'</div>'+
+        '<div class="sch-meta"><span>'+H[c.h]+'</span><span>'+T[c.tr]+'</span><span style="display:inline-flex;gap:8px;align-items:center">'+lv(c.l)+lvlN[c.l]+'</span></div>'+
+        '<button class="sch-book'+(c.p===0?' full':'')+'" onclick="location.hash=\'trial\'">'+(c.p===0?'Лист ожидания':'Записаться')+'</button>'+
+      '</div>';
+    });
+    list.innerHTML=h;
+  }
+  render(0);
+
+  /* Pricing switch */
+  var sw=document.getElementById('switch'),knob=document.getElementById('knob'),note=document.getElementById('switchNote');
+  var btns=sw.querySelectorAll('button');
+  function setKnob(b){knob.style.width=b.offsetWidth+'px';knob.style.transform='translateX('+(b.offsetLeft-6)+'px)'}
+  function setMode(m){
+    btns.forEach(function(b){var a=b.dataset.mode===m;b.classList.toggle('active',a);if(a)setKnob(b)});
+    note.textContent=m==='day'?'Посещение с 7:00 до 17:00 в будни, в выходные — весь день':'Любое время, без ограничений — зал открыт 24/7';
+    document.querySelectorAll('#priceGrid [data-day]').forEach(function(el){
+      el.style.opacity=0;setTimeout(function(){el.textContent=el.dataset[m];el.style.opacity=1},150);
+    });
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode)})});
+  setKnob(btns[0]);
+  window.addEventListener('resize',function(){setKnob(sw.querySelector('button.active'))});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setKnob(sw.querySelector('button.active'))});
+
+  /* Stars */
+  var star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>';
+  document.querySelectorAll('.stars').forEach(function(s){s.innerHTML=star+star+star+star+star});
+
+  /* Form */
+  var form=document.getElementById('form'),agree=document.getElementById('fAgree'),sub=document.getElementById('fSubmit'),phone=document.getElementById('fPhone');
+  agree.addEventListener('change',function(){sub.disabled=!agree.checked});
+  phone.addEventListener('input',function(){
+    var d=phone.value.replace(/\D/g,'');if(d[0]==='8')d='7'+d.slice(1);if(d&&d[0]!=='7')d='7'+d;d=d.slice(0,11);
+    var r='';if(d.length>0)r='+7';if(d.length>1)r+=' ('+d.slice(1,4);if(d.length>=4)r+=')';if(d.length>4)r+=' '+d.slice(4,7);if(d.length>7)r+='-'+d.slice(7,9);if(d.length>9)r+='-'+d.slice(9,11);
+    phone.value=r;
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!agree.checked)return;
+    var ok=true,n=document.getElementById('fName');
+    [n,phone].forEach(function(f){f.style.borderColor=''});
+    if(!n.value.trim()){n.style.borderColor='#ff5d5d';ok=false}
+    if(phone.value.replace(/\D/g,'').length<11){phone.style.borderColor='#ff5d5d';ok=false}
+    if(!ok)return;
+    document.getElementById('trialForm').classList.add('sent');
+  });
+})();
+</script>
+</body>
+</html>
